@@ -12,8 +12,23 @@ const shortcuts = {
     this.bindKeyboardShortcuts();
   },
 
+  goBack() {
+    if (window.history.length > 1) {
+      window.history.back();
+    } else {
+      const isHtmlSubdir = window.location.pathname.includes('/html/');
+      window.location.href = isHtmlSubdir ? "../index.html" : "index.html";
+    }
+  },
+
   bindKeyboardShortcuts() {
     document.addEventListener("keydown", (e) => {
+      // Alt + LeftArrow: Go Back
+      if (e.altKey && e.key === "ArrowLeft") {
+        e.preventDefault();
+        this.goBack();
+      }
+
       // Ctrl+K or Cmd+K: Open Global Command Palette
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
