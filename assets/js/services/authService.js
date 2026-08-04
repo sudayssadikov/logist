@@ -3,6 +3,8 @@
  */
 
 const authService = {
+  API_BASE_URL: "http://localhost:8000/api/v1",
+
   checkPasswordStrength(password) {
     if (!password) return { score: 0, label: "Empty", color: "bg-slate-700" };
     let score = 0;
@@ -33,56 +35,45 @@ const authService = {
 
   logout() {
     localStorage.removeItem(storage.keys.SESSION);
+    localStorage.removeItem("access_token");
     window.location.href = "login.html";
   },
 
-  register(userData) {
-    const { username, password, confirmPassword, role, firstName, lastName, phone } = userData;
+  async login(username, password, rememberMe = true) {
+    try {
+      const response = await fetch(`${this.API_BASE_URL}/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password })
+      });
 
-    if (!username || !password || !firstName || !lastName || !phone || !role) {
-      return { success: false, messageKey: "fillAllRequired" };
+      if (response.ok) {
+        const data = await response.json();
+        localStorage.setItem("access_token", data.access_token);
+
+        const user = {
+          id: data.user_id,
+          username: data.username,
+          role: data.role,
+          firstName: data.first_name,
+          lastName: data.last_name,
+          company: data.role === "Factory" ? "Samsung Electronics Uz" : "Orient Express Logistics"
+        };
+
+        this.setCurrentUser(user, rememberMe);
+        let redirectUrl = "factory.html";
+        if (user.role === "Carrier") redirectUrl = "carrier.html";
+        if (user.role === "Administrator") redirectUrl = "admin.html";
+        return { success: true, redirectUrl, user };
+      }
+    } catch (err) {
+      console.warn("[Auth API] FastAPI Backend offline, using local session fallback:", err);
     }
 
-    if (password !== confirmPassword) {
-      return { success: false, messageKey: "passwordMismatch" };
-    }
-
-    // Check duplicate username
-    const users = this.getUsers();
-    if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
-      return { success: false, messageKey: "duplicateUsername" };
-    }
-
-    const newUser = {
-      id: "USR-" + Math.floor(100 + Math.random() * 900),
-      username,
-      password, // In real app, hashed
-      role,
-      firstName,
-      lastName,
-      phone,
-      company: role === "Factory" ? "Tashkent Tex Global" : role === "Carrier" ? "Silk Road Express" : "LogiFlow HQ",
-      rating: 4.9,
-      completedTrips: 142,
-      driverStatus: "Available",
-      createdAt: new Date().toISOString()
-    };
-
-    storage.post(storage.keys.USERS, newUser);
-    this.setCurrentUser(newUser);
-
-    let redirectUrl = "factory.html";
-    if (role === "Carrier") redirectUrl = "carrier.html";
-    if (role === "Administrator") redirectUrl = "admin.html";
-
-    return { success: true, redirectUrl, user: newUser };
-  },
-
-  login(username, password, rememberMe = true) {
+    // Fallback simulation if database / offline
     const users = this.getUsers();
     let user = users.find(u => u.username.toLowerCase() === username.toLowerCase() && u.password === password);
 
-    // Fallback demo user simulation if database not yet seeded
     if (!user) {
       let role = "Factory";
       if (username.includes("carrier") || username === "carrier_pro") role = "Carrier";
@@ -110,6 +101,80 @@ const authService = {
     return { success: true, redirectUrl, user };
   },
 
+  async register(userData) {
+    const { username, password, confirmPassword, role, firstName, lastName, phone } = userData;
+
+    if (!username || !password || !firstName || !lastName || !phone || !role) {
+      return { success: false, messageKey: "fillAllRequired" };
+    }
+
+    if (password !== confirmPassword) {
+      return { success: false, messageKey: "passwordMismatch" };
+    }
+
+    try {
+      const response = await fetch(`${this.API_BASE_URL}/auth/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username,
+          password,
+          confirm_password: confirmPassword,
+          role,
+          first_name: firstName,
+          last_name: lastName,
+          phone
+        })
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        localStorage.setItem("access_token", data.access_token);
+
+        const newUser = {
+          id: data.user_id,
+          username: data.username,
+          role: data.role,
+          firstName: data.first_name,
+          lastName: data.last_name,
+          phone
+        };
+
+        this.setCurrentUser(newUser);
+        let redirectUrl = "factory.html";
+        if (role === "Carrier") redirectUrl = "carrier.html";
+        if (role === "Administrator") redirectUrl = "admin.html";
+        return { success: true, redirectUrl, user: newUser };
+      }
+    } catch (err) {
+      console.warn("[Auth API] FastAPI Backend offline, using local fallback:", err);
+    }
+
+    const newUser = {
+      id: "USR-" + Math.floor(100 + Math.random() * 900),
+      username,
+      password,
+      role,
+      firstName,
+      lastName,
+      phone,
+      company: role === "Factory" ? "Tashkent Tex Global" : role === "Carrier" ? "Silk Road Express" : "LogiFlow HQ",
+      rating: 4.9,
+      completedTrips: 142,
+      driverStatus: "Available",
+      createdAt: new Date().toISOString()
+    };
+
+    storage.post(storage.keys.USERS, newUser);
+    this.setCurrentUser(newUser);
+
+    let redirectUrl = "factory.html";
+    if (role === "Carrier") redirectUrl = "carrier.html";
+    if (role === "Administrator") redirectUrl = "admin.html";
+
+    return { success: true, redirectUrl, user: newUser };
+  },
+
   requireAuth(allowedRole = null) {
     const current = this.getCurrentUser();
     if (!current) {
@@ -117,7 +182,6 @@ const authService = {
       return null;
     }
     if (allowedRole && current.role !== allowedRole && current.role !== "Administrator") {
-      // Role protection redirect
       if (current.role === "Factory") window.location.href = "factory.html";
       else if (current.role === "Carrier") window.location.href = "carrier.html";
       else if (current.role === "Administrator") window.location.href = "admin.html";
