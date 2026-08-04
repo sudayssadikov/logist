@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title data-i18n="roleFactory">Factory Portal | LogiFlow Platform</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link rel="stylesheet" href="../assets/css/main.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="../assets/js/translations.js?v=1.0.7"></script>
+  <script src="../assets/js/i18n.js?v=1.0.7"></script>
+</head>
+<body class="bg-slate-50 dark:bg-[#050816] text-slate-900 dark:text-slate-100 min-h-screen flex">
+
+  <aside id="dashboard-sidebar" class="w-64 glass-panel border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between fixed lg:static inset-y-0 left-0 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+    <div>
+      <div class="p-6 flex items-center justify-between border-b border-slate-200 dark:border-slate-800/60">
+        <a href="../index.html" class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white font-bold">
+            <i class="fa-solid fa-industry"></i>
+          </div>
+          <div>
+            <span class="text-base font-extrabold text-slate-900 dark:text-white block leading-none" data-i18n="brandName">LogiFlow</span>
+            <span class="text-[10px] font-bold text-blue-500 uppercase tracking-wider">Factory Portal</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="p-4 space-y-1 text-xs">
+        <a href="#" onclick="dashboard.switchView('overview')" data-view="overview" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all">
+          <i class="fa-solid fa-chart-line text-sm"></i>
+          <span data-i18n="dashOverview">Overview</span>
+        </a>
+
+        <a href="#" onclick="dashboard.switchView('create')" data-view="create" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all">
+          <i class="fa-solid fa-plus-circle text-sm text-emerald-500"></i>
+          <span data-i18n="dashCreateFreight">Create Freight</span>
+        </a>
+
+        <a href="#" onclick="dashboard.switchView('my-freight')" data-view="my-freight" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all">
+          <i class="fa-solid fa-boxes-stacked text-sm"></i>
+          <span data-i18n="dashMyFreight">My Freight</span>
+        </a>
+
+        <a href="analytics.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800">
+          <i class="fa-solid fa-chart-line text-sm text-blue-400"></i>
+          <span data-i18n="dashAnalytics">Analitika va BI</span>
+        </a>
+
+        <a href="telematics.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800">
+          <i class="fa-solid fa-truck-microchip text-sm text-amber-400"></i>
+          <span data-i18n="dashTelematics">Telemetriya Nazorati</span>
+        </a>
+
+        <a href="chat.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800">
+          <i class="fa-solid fa-paper-plane text-sm text-indigo-400"></i>
+          <span data-i18n="dashDirectChat">Jonli Chat Messenger</span>
+        </a>
+
+        <a href="invoices.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800">
+          <i class="fa-solid fa-file-invoice-dollar text-sm text-emerald-400"></i>
+          <span data-i18n="dashInvoicesNav">Invoys va e-CMR Generatori</span>
+        </a>
+
+        <a href="#" onclick="dashboard.switchView('escrow'); dashboard.renderEscrowDashboard('factory-escrow-container');" data-view="escrow" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all">
+          <i class="fa-solid fa-shield-halved text-sm text-emerald-400"></i>
+          <span data-i18n="dashEscrow">Escrow Payments</span>
+        </a>
+
+        <a href="disputes.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800">
+          <i class="fa-solid fa-gavel text-sm text-amber-400"></i>
+          <span data-i18n="dashDisputes">Dispute Center</span>
+        </a>
+
+        <a href="file-manager.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800">
+          <i class="fa-solid fa-folder-closed text-sm text-emerald-400"></i>
+          <span data-i18n="dashFileManager">Fayllar Boshqaruvi</span>
+        </a>
+
+        <a href="settings.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800">
+          <i class="fa-solid fa-sliders text-sm text-violet-400"></i>
+          <span data-i18n="dashSettings">Sozlamalar Markazi</span>
+        </a>
+
+        <a href="help.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800">
+          <i class="fa-solid fa-circle-question text-sm text-cyan-400"></i>
+          <span data-i18n="dashHelpCenter">Yordam Markazi</span>
+        </a>
+
+        <a href="status.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800">
+          <i class="fa-solid fa-server text-sm text-emerald-400"></i>
+          <span data-i18n="dashStatus">Tizim Holati</span>
+        </a>
+      </nav>
+    </div>
+          <span data-i18n="dashSettings">Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-4 border-t border-slate-200 dark:border-slate-800/60">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-blue-500/20 text-blue-400 font-bold flex items-center justify-center text-xs">
+            <span id="user-initials">JT</span>
+          </div>
+          <div>
+            <span id="user-display-name" class="text-xs font-bold block text-slate-900 dark:text-white">Jasur Tursunov</span>
+            <span class="text-[10px] text-slate-500">Tashkent Tex</span>
+          </div>
+        </div>
+
+        <button onclick="authService.logout()" class="text-slate-400 hover:text-rose-500 text-base" title="Logout">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="glass-nav px-6 py-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
+      <div class="flex items-center gap-4">
+        <button id="sidebar-toggle-btn" class="lg:hidden text-slate-400 hover:text-white text-xl">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <h1 class="text-lg font-extrabold text-slate-900 dark:text-white" data-i18n="roleFactory">Factory Dashboard</h1>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="flex items-center bg-slate-200 dark:bg-slate-800 rounded-xl px-2.5 py-1.5 text-xs">
+          <i class="fa-solid fa-globe mr-1.5 text-blue-500"></i>
+          <select class="lang-selector bg-transparent outline-none cursor-pointer">
+            <option value="uz">UZ</option>
+            <option value="en">EN</option>
+            <option value="ru">RU</option>
+          </select>
+        </div>
+
+        <button class="theme-toggle-btn w-9 h-9 rounded-xl glass-panel flex items-center justify-center">
+          <i class="fa-solid fa-sun text-amber-400"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="p-6 flex-1 overflow-y-auto space-y-6">
+
+      <!-- OVERVIEW -->
+      <section id="view-overview" class="dashboard-view space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="glass-card p-6 rounded-2xl">
+            <span class="text-xs font-semibold text-slate-400">Active Posted Loads</span>
+            <span class="text-2xl font-black text-slate-900 dark:text-white">12</span>
+          </div>
+          <div class="glass-card p-6 rounded-2xl">
+            <span class="text-xs font-semibold text-slate-400">Carrier Bids Received</span>
+            <span class="text-2xl font-black text-emerald-400">48 Bids</span>
+          </div>
+          <div class="glass-card p-6 rounded-2xl">
+            <span class="text-xs font-semibold text-slate-400">Total Volume Spent</span>
+            <span class="text-2xl font-black text-amber-400">$34,500</span>
+          </div>
+          <div class="glass-card p-6 rounded-2xl">
+            <span class="text-xs font-semibold text-slate-400">On-Time Rate</span>
+            <span class="text-2xl font-black text-indigo-400">98.5%</span>
+          </div>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-4">Shipment Volume Analytics</h3>
+          <div class="h-64">
+            <canvas id="factory-analytics-chart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- CREATE FREIGHT -->
+      <section id="view-create" class="dashboard-view space-y-6 hidden">
+        <div class="glass-card p-8 rounded-3xl max-w-4xl mx-auto border border-slate-800">
+          <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mb-1" data-i18n="createFreightTitle">Publish New Freight Load</h2>
+
+          <form id="create-freight-form" class="space-y-4 pt-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="freightName">Freight Name</label>
+                <input type="text" id="f-name" required class="w-full glass-input px-4 py-3 rounded-xl text-xs" value="Cotton Yarn Logistics Parcel"/>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="truckType">Required Truck Type</label>
+                <select id="f-truck-type" class="w-full glass-input px-4 py-3 rounded-xl text-xs bg-slate-900">
+                  <option value="Trailer" selected>Trailer</option>
+                  <option value="Refrigerated Truck">Refrigerated Truck</option>
+                  <option value="Container">Container</option>
+                  <option value="Lowbed">Lowbed</option>
+                  <option value="Tanker">Tanker</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="pickupAddress">Pickup Address</label>
+                <input type="text" id="f-pickup" required class="w-full glass-input px-4 py-3 rounded-xl text-xs" value="Tashkent, Industrial Zone 12"/>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="deliveryAddress">Delivery Address</label>
+                <input type="text" id="f-delivery" required class="w-full glass-input px-4 py-3 rounded-xl text-xs" value="Samarkand, Depot 45"/>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="weightKg">Weight (kg)</label>
+                <input type="number" id="f-weight" required class="w-full glass-input px-4 py-3 rounded-xl text-xs" value="15000"/>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="maxPrice">Price ($)</label>
+                <input type="number" id="f-price" required class="w-full glass-input px-4 py-3 rounded-xl text-xs" value="1300"/>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="urgency">Urgency</label>
+                <select id="f-urgency" class="w-full glass-input px-4 py-3 rounded-xl text-xs bg-slate-900">
+                  <option value="Normal">Normal</option>
+                  <option value="High" selected>High</option>
+                  <option value="Urgent">Urgent</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full btn-primary py-3.5 rounded-xl text-xs font-bold mt-4" data-i18n="publishBtn">
+              Publish Freight
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- MY FREIGHT LIST -->
+      <section id="view-my-freight" class="dashboard-view space-y-6 hidden">
+        <h2 class="text-xl font-extrabold text-slate-900 dark:text-white" data-i18n="dashMyFreight">My Freight Loads</h2>
+        <div id="factory-freight-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </section>
+
+      <!-- MESSAGES CHAT -->
+      <section id="view-messages" class="dashboard-view space-y-6 hidden">
+        <div class="glass-card rounded-3xl p-6 border border-slate-800 grid grid-cols-1 lg:grid-cols-12 gap-6 min-h-[500px]">
+          <div class="lg:col-span-4 border-r border-slate-800 pr-4">
+            <h3 class="font-bold text-white mb-3">Carrier Conversations</h3>
+            <div id="chat-conv-list" class="space-y-2"></div>
+          </div>
+          <div class="lg:col-span-8 flex flex-col justify-between">
+            <div id="chat-messages-container" class="space-y-3 max-h-96 overflow-y-auto p-4 bg-slate-950/60 rounded-2xl border border-slate-800">
+              <div class="p-3 rounded-2xl bg-blue-600/20 text-blue-300 text-xs self-start max-w-sm">
+                <b>Silk Road Express:</b> We can pick up your Samarkand load tomorrow morning!
+              </div>
+            </div>
+            <form id="chat-send-form" class="flex items-center gap-2 pt-4">
+              <input type="text" id="chat-input" required class="flex-1 glass-input px-4 py-3 rounded-xl text-xs" placeholder="Type a message..."/>
+              <button type="submit" class="btn-primary px-5 py-3 rounded-xl text-xs font-bold">
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-profile" class="dashboard-view space-y-6 hidden">
+        <div class="glass-card p-6 rounded-2xl max-w-xl mx-auto space-y-4">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Factory Profile</h3>
+          <p class="text-xs text-slate-400">Verified Business Account</p>
+        </div>
+      </section>
+
+      <section id="view-settings" class="dashboard-view space-y-6 hidden">
+        <div class="glass-card p-6 rounded-2xl max-w-xl mx-auto space-y-4">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Settings</h3>
+          <p class="text-xs text-slate-400">Manage security and notification preferences.</p>
+        </div>
+      </section>
+
+      <!-- ESCROW VIEW -->
+      <section id="view-escrow" class="dashboard-view space-y-6 hidden">
+        <div id="factory-escrow-container"></div>
+      </section>
+
+      <!-- DOCUMENTS VIEW -->
+      <section id="view-documents" class="dashboard-view space-y-6 hidden">
+        <div id="view-documents-container"></div>
+      </section>
+
+      <!-- DISPUTES VIEW -->
+      <section id="view-disputes" class="dashboard-view space-y-6 hidden">
+        <div id="view-disputes-container"></div>
+      </section>
+
+      <!-- CONTRACTS VIEW -->
+      <section id="view-contracts" class="dashboard-view space-y-6 hidden">
+        <div id="view-contracts-container"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../assets/js/translations.js"></script>
+  <script src="../assets/js/theme.js"></script>
+
+  <!-- Service Layer -->
+  <script src="../assets/js/services/storage.js"></script>
+
+  <!-- Enterprise Upgrade Services -->
+  <script src="../assets/js/services/activityLogService.js"></script>
+  <script src="../assets/js/services/permissionService.js"></script>
+  <script src="../assets/js/services/analyticsService.js"></script>
+  <script src="../assets/js/services/fleetService.js"></script>
+  <script src="../assets/js/services/walletService.js"></script>
+  <script src="../assets/js/services/invoiceService.js"></script>
+  <script src="../assets/js/services/calendarService.js"></script>
+  <script src="../assets/js/services/companyService.js"></script>
+  <script src="../assets/js/services/driverService.js"></script>
+  <script src="../assets/js/services/routePlannerService.js"></script>
+  <script src="../assets/js/services/reportService.js"></script>
+  <script src="../assets/js/services/fileManagerService.js"></script>
+  <script src="../assets/js/services/searchService.js"></script>
+  <script src="../assets/js/services/widgetService.js"></script>
+  <script src="../assets/js/services/escrowService.js"></script>
+
+  <script src="../assets/js/services/documentService.js"></script>
+  <script src="../assets/js/services/disputeService.js"></script>
+  <script src="../assets/js/services/contractService.js"></script>
+  <script src="../assets/js/services/scoreService.js"></script>
+  <script src="../assets/js/services/deliveryProofService.js"></script>
+
+  <script src="../assets/js/services/authService.js"></script>
+  <script src="../assets/js/services/freightService.js"></script>
+  <script src="../assets/js/services/carrierService.js"></script>
+  <script src="../assets/js/services/matchingService.js"></script>
+  <script src="../assets/js/services/biddingService.js"></script>
+  <script src="../assets/js/services/chatService.js"></script>
+  <script src="../assets/js/services/notificationService.js"></script>
+  <script src="../assets/js/services/reviewService.js"></script>
+  <script src="../assets/js/services/trackingService.js"></script>
+  <script src="../assets/js/services/demoDataGenerator.js"></script>
+
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/widgets.js"></script>
+  <script src="../assets/js/mobile.js"></script>
+  <script src="../assets/js/shortcuts.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/map.js"></script>
+  <script src="../assets/js/freight.js"></script>
+  <script src="../assets/js/dashboard.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      authService.requireAuth("Factory");
+      dashboard.switchView('overview');
+      dashboard.initAnalyticsCharts('factory-analytics-chart');
+
+      const freights = freightService.getFreights();
+      const grid = document.getElementById("factory-freight-grid");
+      if (grid) {
+        grid.innerHTML = freights.map(f => freightManager.createFreightCardHTML(f, null, false)).join('');
+      }
+
+      document.getElementById("create-freight-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        freightService.createFreight({
+          name: document.getElementById("f-name").value,
+          truckType: document.getElementById("f-truck-type").value,
+          origin: document.getElementById("f-pickup").value,
+          destination: document.getElementById("f-delivery").value,
+          weight: Number(document.getElementById("f-weight").value),
+          maxPrice: Number(document.getElementById("f-price").value),
+          urgency: document.getElementById("f-urgency").value
+        });
+        dashboard.showToast("Freight load created successfully!", "success");
+        location.reload();
+      });
+
+      document.getElementById("chat-send-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const text = document.getElementById("chat-input").value;
+        chatService.sendMessage("CONV-101", text, "Factory", "Tashkent Tex", "Silk Road Express");
+        document.getElementById("chat-input").value = "";
+        dashboard.showToast("Message sent!", "success");
+      });
+    });
+  </script>
+</body>
+</html>

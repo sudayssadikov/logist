@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google" content="notranslate">
+  <title data-i18n="invoiceTitle">PDF Invoys va e-CMR Yuk Xati Generatori — LogiFlow Enterprise</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <style>
+    @media print {
+      body * { visibility: hidden; }
+      #printable-document-area, #printable-document-area * { visibility: visible; }
+      #printable-document-area { position: absolute; left: 0; top: 0; width: 100%; }
+      header, .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-[#050816] text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- TOP GLASS NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 glass-nav px-3 sm:px-6 lg:px-8 py-3.5 border-b border-slate-800/80 transition-all no-print">
+    <div class="max-w-[1440px] w-full mx-auto flex items-center justify-between gap-4 sm:gap-6">
+      
+      <!-- LEFT ZONE: Brand Logo & Navigation Links -->
+      <div class="flex items-center gap-6 xl:gap-8">
+        <a href="../index.html" class="flex items-center gap-3 group shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-emerald-400 flex items-center justify-center text-white text-xl font-black shadow-lg shadow-blue-500/30 group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-truck-fast"></i>
+          </div>
+          <span class="text-xl font-extrabold tracking-tight text-white" data-i18n="brandName">LogiFlow</span>
+        </a>
+
+        <div class="hidden xl:block h-5 w-px bg-slate-800"></div>
+
+        <nav class="hidden lg:flex items-center gap-4 xl:gap-6 text-xs font-bold text-slate-400 whitespace-nowrap shrink-0">
+          <a href="../index.html" class="hover:text-blue-400 transition-colors py-1 whitespace-nowrap" data-i18n="navHome">Bosh sahifa</a>
+          <a href="analytics.html" class="hover:text-blue-400 transition-colors py-1 whitespace-nowrap" data-i18n="analyticsTitle">Analitika</a>
+          <a href="telematics.html" class="hover:text-blue-400 transition-colors py-1 whitespace-nowrap" data-i18n="telematicsTitle">Telemetriya</a>
+          <a href="chat.html" class="hover:text-blue-400 transition-colors py-1 whitespace-nowrap" data-i18n="chatTitle">Direct Chat</a>
+          <a href="invoices.html" class="text-blue-400 font-extrabold py-1 whitespace-nowrap" data-i18n="dashInvoicesNav">Invoyslar</a>
+          <a href="settings.html" class="hover:text-blue-400 transition-colors py-1 whitespace-nowrap" data-i18n="navSettings">Sozlamalar</a>
+        </nav>
+      </div>
+
+      <!-- CENTER ZONE: Global Search Button -->
+      <div class="hidden md:flex flex-1 max-w-xs lg:max-w-sm justify-center">
+        <button onclick="shortcuts.openGlobalSearchModal()" class="w-full flex items-center justify-between px-3.5 py-2 rounded-xl glass-panel border border-slate-800 text-xs text-slate-400 hover:text-white transition-all">
+          <div class="flex items-center gap-2.5 overflow-hidden">
+            <i class="fa-solid fa-magnifying-glass text-blue-400 text-xs"></i>
+            <span class="truncate" data-i18n-placeholder="searchPlaceholder">Quick Search...</span>
+          </div>
+          <kbd class="px-2 py-0.5 rounded bg-slate-800 text-[10px] font-mono text-slate-400 border border-slate-700/80">Ctrl+K</kbd>
+        </button>
+      </div>
+
+      <!-- RIGHT ZONE: Language Switcher at Far Right -->
+      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <button onclick="shortcuts.toggleNotificationsModal()" class="w-9 h-9 rounded-xl glass-panel flex items-center justify-center relative border border-slate-800">
+          <i class="fa-regular fa-bell text-slate-300 text-sm"></i>
+          <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center">3</span>
+        </button>
+
+        <button class="theme-toggle-btn w-9 h-9 rounded-xl glass-panel flex items-center justify-center border border-slate-800">
+          <i class="fa-solid fa-sun text-amber-400 text-sm"></i>
+        </button>
+
+        <div class="hidden sm:block h-5 w-px bg-slate-800 mx-0.5"></div>
+
+        <a href="login.html" class="hidden sm:inline-flex btn-secondary px-4 py-2 rounded-xl text-xs font-bold" data-i18n="navLogin">Login</a>
+        <a href="register.html" class="btn-primary px-4 sm:px-5 py-2 rounded-xl text-xs font-bold shadow-lg shadow-blue-600/20" data-i18n="navRegister">Register</a>
+
+        <div class="h-5 w-px bg-slate-800 mx-0.5"></div>
+
+        <div class="relative flex items-center bg-slate-900 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs font-semibold hover:border-slate-700">
+          <i class="fa-solid fa-globe mr-1.5 text-blue-400 text-xs"></i>
+          <select class="lang-selector bg-transparent outline-none cursor-pointer text-slate-200 text-xs font-bold">
+            <option value="uz">UZ</option>
+            <option value="en">EN</option>
+            <option value="ru">RU</option>
+          </select>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN INVOICE & ECMR GENERATOR CONTAINER -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    
+    <!-- PAGE TITLE & CONTROL BAR -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800/80 no-print">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-black text-white tracking-tight flex items-center gap-3" data-i18n="invoiceTitle">
+          <i class="fa-solid fa-file-invoice-dollar text-emerald-400"></i> PDF Invoys va e-CMR Yuk Xati Generatori
+        </h1>
+        <p class="text-xs text-slate-400 mt-1" data-i18n="invoiceSubtitle">Soliq hisob-fakturalari va xalqaro e-CMR yuk xatlarini avtomatik yaratish hamda PDF formatda yuklab olish.</p>
+      </div>
+
+      <!-- Action Buttons Bar -->
+      <div class="flex items-center gap-3">
+        <button onclick="window.print()" class="btn-primary px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 shadow-lg shadow-blue-600/20" data-i18n="invoiceDownloadPdf">
+          <i class="fa-solid fa-download"></i> PDF Yuklab Olish
+        </button>
+
+        <button onclick="window.print()" class="btn-secondary px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2" data-i18n="invoicePrint">
+          <i class="fa-solid fa-print"></i> Chop Etish
+        </button>
+
+        <button onclick="alert('Invoys elektron pochtangizga yuborildi!')" class="glass-panel px-3.5 py-2.5 rounded-xl border border-slate-800 text-xs font-bold text-slate-300 hover:text-white flex items-center gap-2">
+          <i class="fa-solid fa-envelope"></i> Email
+        </button>
+      </div>
+    </div>
+
+    <!-- DOCUMENT TYPE SWITCHER TABS -->
+    <div class="flex items-center gap-2 border-b border-slate-800 pb-3 no-print text-xs font-bold">
+      <button id="tab-btn-tax" onclick="switchDocTab('tax')" class="px-4 py-2 rounded-xl bg-blue-600 text-white flex items-center gap-2 transition-all">
+        <i class="fa-solid fa-file-invoice"></i> <span data-i18n="invoiceTabTax">Soliq Hisob-Fakturasi (Tax Invoice)</span>
+      </button>
+      <button id="tab-btn-ecmr" onclick="switchDocTab('ecmr')" class="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white flex items-center gap-2 transition-all">
+        <i class="fa-solid fa-truck-ramp-box"></i> <span data-i18n="invoiceTabEcmr">e-CMR Xalqaro Yuk Xati</span>
+      </button>
+    </div>
+
+    <!-- PRINTABLE DOCUMENT AREA CANVAS -->
+    <div id="printable-document-area" class="grid grid-cols-1 gap-6">
+      
+      <!-- DOCUMENT 1: TAX INVOICE CANVAS -->
+      <div id="canvas-tax-invoice" class="glass-card p-8 sm:p-10 rounded-3xl border border-slate-800 space-y-8 bg-slate-900/90 text-slate-100 shadow-2xl relative overflow-hidden">
+        
+        <!-- Official Seal Watermark -->
+        <div class="absolute -right-10 -bottom-10 opacity-5 pointer-events-none text-blue-400 text-9xl">
+          <i class="fa-solid fa-stamp"></i>
+        </div>
+
+        <!-- Invoice Top Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 border-b border-slate-800">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-600 to-emerald-400 flex items-center justify-center text-white text-2xl font-black shadow-lg">
+              <i class="fa-solid fa-truck-fast"></i>
+            </div>
+            <div>
+              <h2 class="text-xl font-black text-white tracking-tight">LogiFlow Logistics Inc.</h2>
+              <p class="text-xs text-slate-400 font-mono">Tashkent, Uzbekistan • STIR/TIN: 308942150</p>
+            </div>
+          </div>
+
+          <div class="text-right space-y-1">
+            <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-bold uppercase tracking-wider">
+              <i class="fa-solid fa-circle-check text-[10px] mr-1"></i> TO'LANGAN (Escrow Secured)
+            </span>
+            <h3 class="text-lg font-mono font-bold text-white pt-1">INV-2026-9842</h3>
+            <p class="text-xs text-slate-400 font-mono">Sana: 04 Avgust 2026</p>
+          </div>
+        </div>
+
+        <!-- Company & Carrier Details Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-5 rounded-2xl bg-slate-950/60 border border-slate-800/80 text-xs">
+          <!-- Shipper -->
+          <div class="space-y-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500" data-i18n="invoiceShipperDetails">Yuk Beruvchi (Zavod/Kompaniya)</span>
+            <h4 class="text-sm font-bold text-white">Samsung Electronics Uzbekistan LLC</h4>
+            <p class="text-slate-400">Manzil: Toshkent sh., Chilonzor t., 14-mavze</p>
+            <p class="text-slate-400 font-mono">STIR / TIN: 309981240 • Tel: +998 (71) 200-00-00</p>
+          </div>
+
+          <!-- Carrier -->
+          <div class="space-y-1.5 border-t md:border-t-0 md:border-l border-slate-800 pt-4 md:pt-0 md:pl-6">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500" data-i18n="invoiceCarrierDetails">Tashuvchi (Logistika Kompaniyasi)</span>
+            <h4 class="text-sm font-bold text-white">Orient Express Freight Transport Ltd</h4>
+            <p class="text-slate-400">Mashina: DAF XF 530 (Davlat Raqami: 01 | 777 AAA)</p>
+            <p class="text-slate-400 font-mono">Haydovchi: Jasur Rahimov • Tel: +998 (90) 123-45-67</p>
+          </div>
+        </div>
+
+        <!-- Line Items Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 uppercase text-[10px] font-bold">
+                <th class="py-3 px-2">#</th>
+                <th class="py-3 px-4">Xizmat Tavsifi / Yo'nalish</th>
+                <th class="py-3 px-4">Transport Turi</th>
+                <th class="py-3 px-4 text-center">Birlik</th>
+                <th class="py-3 px-4 text-right">Baza Narxi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/60 font-mono text-slate-300">
+              <tr>
+                <td class="py-4 px-2 font-bold text-blue-400">01</td>
+                <td class="py-4 px-4 font-bold text-white">
+                  Yuk Tashish Reysi #LF-9842 (Toshkent &rarr; Samarqand)
+                  <span class="block text-[10px] font-normal text-slate-400">24 Tonna Maishiy Texnika Yuklanishi</span>
+                </td>
+                <td class="py-4 px-4 text-slate-300">DAF XF 530 Tentra</td>
+                <td class="py-4 px-4 text-center">1 Reys</td>
+                <td class="py-4 px-4 text-right font-bold text-white">$1,200.00</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-2 font-bold text-blue-400">02</td>
+                <td class="py-4 px-4">Bojxona Rasmiylashtiruvi va Escrow Sug'urta Xizmati</td>
+                <td class="py-4 px-4 text-slate-400">Digital Escrow</td>
+                <td class="py-4 px-4 text-center">1 Paket</td>
+                <td class="py-4 px-4 text-right font-bold text-white">$80.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Summary Totals Grid -->
+        <div class="flex flex-col sm:flex-row items-end justify-between gap-6 pt-4 border-t border-slate-800">
+          
+          <!-- QR Verification Box -->
+          <div class="flex items-center gap-4 p-3 rounded-2xl bg-slate-950/80 border border-slate-800">
+            <div class="w-16 h-16 bg-white p-1 rounded-xl flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-qrcode text-slate-950 text-5xl"></i>
+            </div>
+            <div class="text-[11px]">
+              <span class="font-bold text-white block">LogiFlow QR Verification</span>
+              <span class="text-slate-400 block font-mono">HASH: 0x9f82...a41b</span>
+              <button onclick="alert('Soliq Invoysi muvaffaqiyatli tasdiqlandi!')" class="text-blue-400 hover:underline text-[10px] font-bold" data-i18n="invoiceQrVerify">QR Kod Tekshirish</button>
+            </div>
+          </div>
+
+          <!-- Total Calculation -->
+          <div class="w-full sm:w-72 space-y-2 text-xs font-mono">
+            <div class="flex justify-between text-slate-400">
+              <span data-i18n="invoiceSubtotal">Subtotal:</span>
+              <span class="text-white">$1,280.00</span>
+            </div>
+            <div class="flex justify-between text-slate-400">
+              <span data-i18n="invoiceVat">QQS (12% VAT):</span>
+              <span class="text-white">$153.60</span>
+            </div>
+            <div class="flex justify-between text-base font-black text-emerald-400 pt-2 border-t border-slate-800">
+              <span data-i18n="invoiceTotalAmount">JAMI SUMMA:</span>
+              <span>$1,433.60</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Driver Digital Signature Stamp -->
+        <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+          <div>
+            <span>Raqamli Imzo Statusi: </span>
+            <span class="text-emerald-400 font-bold">e-POD Verified (Jasur Rahimov)</span>
+          </div>
+          <div>
+            <span>Rasmiy Sfragis: </span>
+            <span class="text-blue-400 font-bold">LOGIFLOW ESCROW SECURED</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- DOCUMENT 2: UN/ECE e-CMR CONSIGNMENT NOTE CANVAS (Hidden by default) -->
+      <div id="canvas-ecmr" class="hidden glass-card p-8 rounded-3xl border border-blue-500/30 space-y-6 bg-slate-900/90 text-slate-100 shadow-2xl">
+        
+        <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-600 text-white font-black flex items-center justify-center text-lg">
+              CMR
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-white">INTERNATIONAL CONSIGNMENT NOTE (e-CMR)</h3>
+              <p class="text-xs text-slate-400 font-mono">UN/ECE Standard International Road Transport Waybill</p>
+            </div>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 text-xs font-mono font-bold">e-CMR No. UZ-9842-2026</span>
+        </div>
+
+        <!-- Standard e-CMR Boxes Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
+          
+          <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
+            <span class="text-[10px] text-blue-400 font-bold block">1. Sender (Consignor) / Yuk Junatuvchi</span>
+            <p class="text-white font-bold">Samsung Electronics Uzbekistan LLC</p>
+            <p class="text-slate-400">Tashkent, Chilonzor 14 • TIN: 309981240</p>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
+            <span class="text-[10px] text-blue-400 font-bold block">2. Consignee / Yuk Qabul Qiluvchi</span>
+            <p class="text-white font-bold">Samarkand Supermarket Central Warehouse</p>
+            <p class="text-slate-400">Samarkand City, Dagbit Street 45</p>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
+            <span class="text-[10px] text-emerald-400 font-bold block">16. Carrier / Tashuvchi Logistika</span>
+            <p class="text-white font-bold">Orient Express Freight Ltd</p>
+            <p class="text-slate-400">DAF XF 530 • Plate: 01 | 777 AAA</p>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
+            <span class="text-[10px] text-amber-400 font-bold block">24. Driver Signature / Haydovchi Imzosi</span>
+            <p class="text-white font-bold">Jasur Rahimov (Driver)</p>
+            <p class="text-emerald-400 font-bold text-[10px]">✓ Signed digitally via LogiFlow App</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- DOCUMENT ARCHIVE HISTORY TABLE -->
+    <div class="glass-card p-6 rounded-3xl border border-slate-800 space-y-4 no-print">
+      <h3 class="text-base font-bold text-white flex items-center gap-2" data-i18n="invoiceHistoryTitle">
+        <i class="fa-solid fa-box-archive text-blue-400"></i> Yaratilgan Hujjatlar Tarixi
+      </h3>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-slate-800 text-slate-400 uppercase text-[10px] font-bold">
+              <th class="p-3">Hujjat No</th>
+              <th class="p-3">Turi</th>
+              <th class="p-3">Yuk Beruvchi</th>
+              <th class="p-3">Summa</th>
+              <th class="p-3">Status</th>
+              <th class="p-3 text-right">Harakat</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/60 font-mono text-slate-300">
+            <tr class="hover:bg-slate-800/40 transition-colors">
+              <td class="p-3 font-bold text-blue-400">INV-2026-9842</td>
+              <td class="p-3">Soliq Invoysi</td>
+              <td class="p-3 text-white font-bold">Samsung Logistics</td>
+              <td class="p-3 font-bold text-emerald-400">$1,433.60</td>
+              <td class="p-3"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-400">TO'LANGAN</span></td>
+              <td class="p-3 text-right">
+                <button onclick="window.print()" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold hover:bg-blue-500">Chop Etish</button>
+              </td>
+            </tr>
+            <tr class="hover:bg-slate-800/40 transition-colors">
+              <td class="p-3 font-bold text-blue-400">CMR-2026-9842</td>
+              <td class="p-3">e-CMR Yuk Xati</td>
+              <td class="p-3 text-white font-bold">Orient Express Ltd</td>
+              <td class="p-3 font-bold text-slate-400">—</td>
+              <td class="p-3"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-blue-500/20 text-blue-400">TASDIQLANDI</span></td>
+              <td class="p-3 text-right">
+                <button onclick="switchDocTab('ecmr'); window.print();" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-bold hover:text-white">Ko'rish</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- SCRIPTS & INTERACTION LOGIC -->
+  <script src="../assets/js/translations.js?v=1.0.7"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/shortcuts.js"></script>
+
+  <script>
+    function switchDocTab(type) {
+      const taxBtn = document.getElementById("tab-btn-tax");
+      const ecmrBtn = document.getElementById("tab-btn-ecmr");
+      const taxCanvas = document.getElementById("canvas-tax-invoice");
+      const ecmrCanvas = document.getElementById("canvas-ecmr");
+
+      if (type === 'tax') {
+        taxBtn.className = "px-4 py-2 rounded-xl bg-blue-600 text-white flex items-center gap-2 transition-all";
+        ecmrBtn.className = "px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white flex items-center gap-2 transition-all";
+        taxCanvas.classList.remove("hidden");
+        ecmrCanvas.classList.add("hidden");
+      } else {
+        ecmrBtn.className = "px-4 py-2 rounded-xl bg-blue-600 text-white flex items-center gap-2 transition-all";
+        taxBtn.className = "px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white flex items-center gap-2 transition-all";
+        ecmrCanvas.classList.remove("hidden");
+        taxCanvas.classList.add("hidden");
+      }
+    }
+  </script>
+</body>
+</html>

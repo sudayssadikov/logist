@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yuk Tafsilotlari - LogiFlow SaaS</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans">
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-800/80 px-4 lg:px-8 py-3.5 flex items-center justify-between">
+    <div class="flex items-center gap-4">
+      <a href="../index.html" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-lg shadow-blue-500/30 group-hover:scale-105 transition-transform">
+          <i class="fa-solid fa-truck-fast text-lg"></i>
+        </div>
+        <div>
+          <span class="text-lg font-extrabold tracking-tight text-white block leading-none">Logi<span class="text-blue-500">Flow</span></span>
+          <span class="text-[10px] text-slate-400 font-semibold tracking-wider uppercase">Enterprise SaaS</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <select class="lang-selector bg-slate-900/80 border border-slate-700/80 text-xs text-slate-200 px-3 py-1.5 rounded-lg focus:outline-none focus:border-blue-500">
+        <option value="uz">O'zbekcha</option>
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+      </select>
+      <button class="theme-toggle-btn p-2 rounded-lg bg-slate-900 border border-slate-800 text-amber-400 hover:bg-slate-800 transition-colors">
+        <i class="fa-solid fa-sun"></i>
+      </button>
+      <a href="carrier.html" class="btn-primary text-xs px-4 py-2 rounded-xl flex items-center gap-2">
+        <i class="fa-solid fa-arrow-left"></i> Panelga qaytish
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Freight Details Container -->
+  <main class="flex-1 container mx-auto px-4 py-6 max-w-7xl">
+    <!-- Breadcrumb -->
+    <div id="breadcrumb-container"></div>
+
+    <!-- Hero Header Banner -->
+    <div id="freight-hero" class="glass-card rounded-3xl p-6 lg:p-8 mb-6 border border-slate-800 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
+        <div>
+          <div class="flex items-center gap-3 mb-2 flex-wrap" id="freight-badges">
+            <span class="skeleton h-6 w-20 rounded-full"></span>
+          </div>
+          <h1 id="freight-title" class="text-2xl lg:text-3xl font-extrabold text-white tracking-tight">
+            <span class="skeleton inline-block h-8 w-72 rounded"></span>
+          </h1>
+          <p id="freight-route-title" class="text-sm text-slate-400 mt-2 flex items-center gap-2">
+            <i class="fa-solid fa-location-dot text-blue-400"></i> <span class="skeleton inline-block h-4 w-48 rounded"></span>
+          </p>
+        </div>
+        <div class="flex items-center gap-3 flex-wrap">
+          <div class="text-right mr-4 hidden sm:block">
+            <span class="text-xs text-slate-400 block font-semibold">Maksimal Taklif Narxi</span>
+            <span id="freight-price" class="text-2xl font-black text-emerald-400">$0</span>
+          </div>
+          <button id="btn-apply-freight" class="btn-primary px-6 py-3 rounded-2xl text-sm font-bold flex items-center gap-2 shadow-xl shadow-blue-600/30">
+            <i class="fa-solid fa-hand-holding-dollar text-base"></i> Taklif Yuborish / Qabul Qilish
+          </button>
+          <button id="btn-bookmark" class="p-3 rounded-2xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-amber-400 transition-colors">
+            <i class="fa-regular fa-bookmark text-lg"></i>
+          </button>
+          <button id="btn-share" class="p-3 rounded-2xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-blue-400 transition-colors">
+            <i class="fa-solid fa-share-nodes text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Grid Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- Left Main Column (8 cols) -->
+      <div class="lg:col-span-8 space-y-6">
+        
+        <!-- Interactive Leaflet Route Map -->
+        <div class="glass-card rounded-3xl p-4 border border-slate-800 relative">
+          <div class="flex items-center justify-between mb-3 px-2">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-map-location-dot text-blue-400"></i> Marshrut va Xarita
+            </h3>
+            <button id="btn-fullscreen-map" class="text-xs text-blue-400 hover:text-blue-300 font-semibold flex items-center gap-1">
+              <i class="fa-solid fa-expand"></i> To'liq ekranda ko'rish
+            </button>
+          </div>
+          <div id="details-map" class="h-80 lg:h-96 w-full rounded-2xl z-10 border border-slate-800"></div>
+          
+          <!-- Route Metrics Bar -->
+          <div id="route-metrics-bar" class="mt-4"></div>
+        </div>
+
+        <!-- Cargo Details & Spec Tabs -->
+        <div class="glass-card rounded-3xl p-6 border border-slate-800">
+          <h3 class="text-base font-extrabold text-white mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-box-archive text-blue-400"></i> Yuk Xususiyatlari
+          </h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4" id="cargo-specs-grid">
+            <!-- Populated via JS -->
+          </div>
+          
+          <div class="mt-6 pt-6 border-t border-slate-800/80">
+            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Tavsif va Ko'rsatmalar</h4>
+            <p id="freight-description-text" class="text-xs text-slate-300 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Cargo Photos & Documents -->
+        <div class="glass-card rounded-3xl p-6 border border-slate-800">
+          <h3 class="text-base font-extrabold text-white mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-images text-indigo-400"></i> Yuk Rasmlari va Hujjatlar
+          </h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-4" id="cargo-gallery-grid">
+            <div class="h-28 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col items-center justify-center text-slate-500">
+              <i class="fa-solid fa-image text-2xl mb-1"></i>
+              <span class="text-[10px]">Rasm 1</span>
+            </div>
+            <div class="h-28 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col items-center justify-center text-slate-500">
+              <i class="fa-solid fa-image text-2xl mb-1"></i>
+              <span class="text-[10px]">Rasm 2</span>
+            </div>
+            <div class="h-28 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col items-center justify-center text-slate-500">
+              <i class="fa-solid fa-file-pdf text-2xl mb-1 text-rose-500/60"></i>
+              <span class="text-[10px]">CMR Hujjati.pdf</span>
+            </div>
+            <div class="h-28 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col items-center justify-center text-slate-500">
+              <i class="fa-solid fa-shield-halved text-2xl mb-1 text-emerald-500/60"></i>
+              <span class="text-[10px]">Sug'urta Polisi.pdf</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline / Status Progression -->
+        <div class="glass-card rounded-3xl p-6 border border-slate-800">
+          <h3 class="text-base font-extrabold text-white mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-clock-rotate-left text-amber-400"></i> Yetkazib Berish Bosqichlari
+          </h3>
+          <div id="freight-timeline-container"></div>
+        </div>
+
+        <!-- Similar Freight Suggestions -->
+        <div class="glass-card rounded-3xl p-6 border border-slate-800">
+          <h3 class="text-base font-extrabold text-white mb-4 flex items-center justify-between">
+            <span class="flex items-center gap-2"><i class="fa-solid fa-sparkles text-amber-400"></i> O'xshash Taklif Qilingan Yuklar</span>
+            <a href="carrier.html" class="text-xs text-blue-400 hover:text-blue-300">Barchasini ko'rish &rarr;</a>
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="similar-freight-container"></div>
+        </div>
+
+      </div>
+
+      <!-- Right Sidebar Column (4 cols) -->
+      <div class="lg:col-span-4 space-y-6">
+        
+        <!-- Factory / Company Profile Card -->
+        <div class="glass-card rounded-3xl p-6 border border-slate-800" id="factory-info-card">
+          <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Yuk Egasi (Kompaniya)</h4>
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-14 h-14 rounded-2xl bg-blue-600/20 text-blue-400 font-black text-xl flex items-center justify-center border border-blue-500/30" id="company-avatar-box">
+              F
+            </div>
+            <div>
+              <h4 id="company-name" class="font-extrabold text-white text-base">Zavod Kompaniyasi</h4>
+              <p id="company-city" class="text-xs text-slate-400"><i class="fa-solid fa-location-dot"></i> Tashkent</p>
+              <div class="flex items-center gap-1 mt-1" id="company-rating-box">
+                <i class="fa-solid fa-star text-amber-400 text-xs"></i>
+                <span class="text-xs font-bold text-white">4.9</span>
+                <span class="text-[10px] text-slate-500">(48 baho)</span>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-2 text-xs text-slate-300 pt-4 border-t border-slate-800">
+            <p class="flex justify-between">
+              <span class="text-slate-500">Muvaffaqiyatli topshirilgan:</span>
+              <span class="font-bold text-white">124 yuk</span>
+            </p>
+            <p class="flex justify-between">
+              <span class="text-slate-500">A'zoliq sanasi:</span>
+              <span class="font-bold text-white">2024-yildan buyon</span>
+            </p>
+            <p class="flex justify-between">
+              <span class="text-slate-500">Tekshirilgan maqom:</span>
+              <span class="text-emerald-400 font-bold"><i class="fa-solid fa-circle-check"></i> Rasmiy Tasdiqlangan</span>
+            </p>
+          </div>
+          <div class="mt-4 pt-4 border-t border-slate-800 flex gap-2">
+            <a id="btn-view-company" href="company-profile.html" class="flex-1 btn-secondary text-xs text-center py-2.5 rounded-xl font-bold">
+              Profilni ko'rish
+            </a>
+            <button id="btn-chat-owner" class="flex-1 btn-primary text-xs py-2.5 rounded-xl font-bold flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-comments"></i> Xabar yozish
+            </button>
+          </div>
+        </div>
+
+        <!-- Driver / Carrier Review Summary -->
+        <div class="glass-card rounded-3xl p-6 border border-slate-800">
+          <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Tashuvchilar Sharhlari</h4>
+          <div class="space-y-3" id="driver-reviews-list">
+            <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-xs">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-white">Silk Road Express</span>
+                <span class="text-[10px] text-amber-400"><i class="fa-solid fa-star"></i> 5.0</span>
+              </div>
+              <p class="text-slate-400 text-[11px]">"Yuk to'liq va o'z vaqtida ortib berildi. Hujjatlar tartibda."</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-xs">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-white">Orient Cargo</span>
+                <span class="text-[10px] text-amber-400"><i class="fa-solid fa-star"></i> 4.8</span>
+              </div>
+              <p class="text-slate-400 text-[11px]">"To'lov vaqtida amalga oshirildi. Hamkorlikdan mamnunmiz."</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Freight Security & Insurance Info -->
+        <div class="glass-card rounded-3xl p-6 border border-slate-800 bg-gradient-to-br from-blue-950/40 to-slate-900">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-3">
+            <i class="fa-solid fa-shield-halved text-xl"></i>
+          </div>
+          <h4 class="font-extrabold text-white text-sm mb-1">100% Sug'urtalangan Yuk</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Ushbu e'londagi barcha yuklar LogiFlow Sug'urta Kafolati bilan kutilmagan hodisalardan to'liq himoyalangan.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Fullscreen Map Modal -->
+  <div id="modal-fullscreen-map" class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 hidden">
+    <div class="glass-panel w-full h-[95vh] max-w-6xl rounded-3xl p-4 bg-slate-900 relative flex flex-col">
+      <button onclick="document.getElementById('modal-fullscreen-map').classList.add('hidden')" class="absolute top-6 right-6 z-20 w-10 h-10 rounded-full bg-slate-800 text-white hover:bg-rose-600 transition-colors flex items-center justify-center">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      <div id="fullscreen-map-node" class="flex-1 w-full rounded-2xl"></div>
+    </div>
+  </div>
+
+  <!-- Bid Submission Modal -->
+  <div id="modal-bid" class="fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 hidden">
+    <div class="glass-panel w-full max-w-md rounded-3xl p-6 bg-slate-900 border border-slate-700 relative">
+      <button onclick="document.getElementById('modal-bid').classList.add('hidden')" class="absolute top-5 right-5 text-slate-400 hover:text-white">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      <h3 class="text-lg font-extrabold text-white mb-2">Yuk Uchun Narx Taklifi Yuborish</h3>
+      <p class="text-xs text-slate-400 mb-4">Ushbu yukni tashib berish bo'yicha taklif summasini kiriting.</p>
+      
+      <div class="space-y-4">
+        <div>
+          <label class="text-xs font-semibold text-slate-300 block mb-1">Taklif Summasi ($)</label>
+          <input type="number" id="bid-amount-input" class="w-full glass-input px-4 py-2.5 rounded-xl text-sm font-bold text-white" placeholder="Masalan: 1200">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-300 block mb-1">Izoh / Qo'shimcha shartlar</label>
+          <textarea id="bid-notes-input" rows="3" class="w-full glass-input px-4 py-2.5 rounded-xl text-xs text-white" placeholder="Yetkazib berish muddati, yuk mashinasi holati va boshqalar..."></textarea>
+        </div>
+        <button id="btn-submit-bid-confirm" class="w-full btn-primary py-3 rounded-xl text-xs font-bold">
+          Taklifni Tasdiqlash va Yuborish
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/translations.js"></script>
+  <script src="../assets/js/services/storage.js"></script>
+  <script src="../assets/js/services/walletService.js"></script>
+  <script src="../assets/js/services/notificationService.js"></script>
+  <script src="../assets/js/services/escrowService.js"></script>
+  <script src="../assets/js/components.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Get URL params
+      const urlParams = new URLSearchParams(window.location.search);
+      const freightId = urlParams.get("id") || "FRG-2001";
+
+      const freight = freightService.getFreightById(freightId) || freightService.getFreights()[0];
+
+      if (!freight) {
+        alert("Yuk topilmadi!");
+        return;
+      }
+
+      // Populate Breadcrumb
+      document.getElementById("breadcrumb-container").innerHTML = components.breadcrumb([
+        { label: "Bosh sahifa", href: "index.html" },
+        { label: "Yuklar Katalogi", href: "carrier.html" },
+        { label: freight.id }
+      ]);
+
+      // Populate Title & Badges
+      document.getElementById("freight-title").textContent = freight.name;
+      document.getElementById("freight-route-title").innerHTML = `<i class="fa-solid fa-location-dot text-blue-400"></i> ${freight.origin} &rarr; ${freight.destination}`;
+      document.getElementById("freight-price").textContent = `$${(freight.maxPrice || 0).toLocaleString()}`;
+      document.getElementById("freight-description-text").textContent = freight.description || "Ushbu yuk bo'yicha maxsus tavsif kiritilmagan.";
+
+      const statusColor = freight.status === "Published" ? "blue" : freight.status === "In Transit" ? "amber" : freight.status === "Completed" ? "green" : "slate";
+      document.getElementById("freight-badges").innerHTML = `
+        ${components.badge(freight.id, "slate")}
+        ${components.badge(freight.status, statusColor)}
+        ${components.badge(freight.truckType || "Yuk mashinasi", "purple")}
+        ${freight.urgency === "Urgent" ? components.badge("Juda Shoshilinch", "red") : ""}
+      `;
+
+      // Specs Grid
+      document.getElementById("cargo-specs-grid").innerHTML = `
+        <div class="p-3 rounded-2xl bg-slate-900 border border-slate-800 text-center">
+          <i class="fa-solid fa-[#10b981] fa-weight-hanging text-emerald-400 text-base mb-1"></i>
+          <span class="text-[10px] text-slate-500 uppercase block font-bold">Vazni</span>
+          <span class="text-sm font-extrabold text-white">${(freight.weight || 0).toLocaleString()} kg</span>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-900 border border-slate-800 text-center">
+          <i class="fa-solid fa-cube text-blue-400 text-base mb-1"></i>
+          <span class="text-[10px] text-slate-500 uppercase block font-bold">Hajmi</span>
+          <span class="text-sm font-extrabold text-white">${freight.volume || 0} m³</span>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-900 border border-slate-800 text-center">
+          <i class="fa-solid fa-truck text-purple-400 text-base mb-1"></i>
+          <span class="text-[10px] text-slate-500 uppercase block font-bold">Transport Turi</span>
+          <span class="text-sm font-extrabold text-white">${freight.truckType || "Standart"}</span>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-900 border border-slate-800 text-center">
+          <i class="fa-solid fa-calendar text-amber-400 text-base mb-1"></i>
+          <span class="text-[10px] text-slate-500 uppercase block font-bold">Yuklash Sanasi</span>
+          <span class="text-sm font-extrabold text-white">${freight.loadingDate || "Bugun"}</span>
+        </div>
+      `;
+
+      // ===== GOOGLE MAPS-LIKE XARITA =====
+      const originCoords = freight.pickupCoords || [41.2995, 69.2401];
+      const destCoords = freight.deliveryCoords || [39.6542, 66.9597];
+
+      // HD Tile Layers
+      const googleStreets = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+        maxZoom: 20, attribution: '© Google Maps'
+      });
+      const googleSatellite = L.tileLayer('https://mt1.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}', {
+        maxZoom: 20, attribution: '© Google Satellite'
+      });
+      const cartoDark = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        maxZoom: 20, attribution: '© CartoDB'
+      });
+
+      const map = L.map("details-map", {
+        layers: [googleStreets],
+        zoomControl: true,
+        attributionControl: false
+      }).setView(originCoords, 7);
+
+      L.control.layers({
+        '🗺️ Ko\'cha': googleStreets,
+        '🛰️ Sputnik': googleSatellite,
+        '🌙 Tungi': cartoDark
+      }, null, { position: 'topright', collapsed: true }).addTo(map);
+
+      // Custom SVG markers
+      function createSvgIcon(color, icon) {
+        return L.divIcon({
+          className: 'custom-leaflet-marker-node',
+          html: `<div style="position:relative;width:40px;height:50px;">
+            <svg width="40" height="50" viewBox="0 0 40 50"><path d="M20 0C9 0 0 9 0 20c0 15 20 30 20 30s20-15 20-30C40 9 31 0 20 0z" fill="${color}" stroke="white" stroke-width="2"/></svg>
+            <div style="position:absolute;top:6px;left:0;width:40px;text-align:center;color:white;font-size:14px;">${icon}</div>
+          </div>`,
+          iconSize: [40, 50],
+          iconAnchor: [20, 50],
+          popupAnchor: [0, -50]
+        });
+      }
+
+      L.marker(originCoords, { icon: createSvgIcon('#10b981', '📦') }).addTo(map)
+        .bindPopup(`<div style="font-family:'Plus Jakarta Sans',sans-serif;padding:4px 0;">
+          <div style="font-weight:800;font-size:13px;color:#e2e8f0;margin-bottom:4px;">📦 Ortish Joyi</div>
+          <div style="font-size:11px;color:#94a3b8;">${freight.origin}</div>
+        </div>`);
+
+      L.marker(destCoords, { icon: createSvgIcon('#f43f5e', '📍') }).addTo(map)
+        .bindPopup(`<div style="font-family:'Plus Jakarta Sans',sans-serif;padding:4px 0;">
+          <div style="font-weight:800;font-size:13px;color:#e2e8f0;margin-bottom:4px;">📍 Tushirish Joyi</div>
+          <div style="font-size:11px;color:#94a3b8;">${freight.destination}</div>
+        </div>`);
+
+      // Animated route line
+      L.polyline([originCoords, destCoords], {
+        color: '#3b82f6', weight: 5, opacity: 0.9, dashArray: '12, 8', lineCap: 'round'
+      }).addTo(map);
+      // Shadow line
+      L.polyline([originCoords, destCoords], {
+        color: '#1e40af', weight: 8, opacity: 0.3
+      }).addTo(map);
+
+      map.fitBounds(L.latLngBounds([originCoords, destCoords]), { padding: [50, 50] });
+
+      // Fix map size on load
+      setTimeout(() => map.invalidateSize(), 300);
+
+      // Route planner calculations
+      const routeData = routePlannerService.calculateRoute(originCoords, destCoords);
+      if (routeData) {
+        document.getElementById("route-metrics-bar").innerHTML = routePlannerService.getRouteSummaryHTML(routeData);
+      }
+
+      // Render Timeline
+      document.getElementById("freight-timeline-container").innerHTML = components.timeline([
+        { title: "E'lon e'lon qilindi", description: `Yuk egasi (${freight.factoryName || 'Kompaniya'}) tomonidan yaratildi`, time: freight.postedDate || "Bugun", color: "bg-emerald-500" },
+        { title: "Mos Tashuvchilar Tanlovi", description: "Aqlli algoritm mos transport vositalarini saralamoqda", time: "Faol", color: "bg-blue-500" },
+        { title: "Yuk Ortish va Harakat", description: `${freight.origin} manzilidan yo'lga chiqish`, time: "Kutilmoqda", color: "bg-slate-700" },
+        { title: "Yetkazib berildi va Yakunlandi", description: `${freight.destination} manziliga yetkazildi`, time: "Kutilmoqda", color: "bg-slate-700" }
+      ]);
+
+      // Populate Company Card
+      if (freight.factoryName) {
+        document.getElementById("company-name").textContent = freight.factoryName;
+        document.getElementById("company-avatar-box").textContent = freight.factoryName.charAt(0);
+      }
+
+      // Render Similar Freights
+      const similar = freightService.getFreights().filter(f => f.id !== freight.id && f.category === freight.category).slice(0, 2);
+      if (similar.length > 0) {
+        document.getElementById("similar-freight-container").innerHTML = similar.map(s => `
+          <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-between">
+            <div>
+              <h5 class="font-bold text-white text-xs mb-1">${s.name}</h5>
+              <p class="text-[11px] text-slate-400"><i class="fa-solid fa-location-dot text-blue-400"></i> ${s.origin} &rarr; ${s.destination}</p>
+            </div>
+            <div class="text-right">
+              <span class="font-black text-emerald-400 text-sm block">$${(s.maxPrice || 0).toLocaleString()}</span>
+              <a href="freight-details.html?id=${s.id}" class="text-[10px] text-blue-400 font-bold hover:underline">Batafsil &rarr;</a>
+            </div>
+          </div>
+        `).join('');
+      } else {
+        document.getElementById("similar-freight-container").innerHTML = `<p class="text-xs text-slate-500">Hozircha o'xshash e'lonlar mavjud emas.</p>`;
+      }
+
+      // Modal Events
+      document.getElementById("btn-apply-freight").addEventListener("click", () => {
+        document.getElementById("modal-bid").classList.remove("hidden");
+      });
+
+      document.getElementById("btn-submit-bid-confirm").addEventListener("click", () => {
+        const amount = document.getElementById("bid-amount-input").value;
+        if (!amount) {
+          alert("Iltimos, taklif summasini kiriting!");
+          return;
+        }
+        biddingService.submitBid({
+          freightId: freight.id,
+          amount: parseFloat(amount),
+          notes: document.getElementById("bid-notes-input").value
+        });
+        alert("Taklifingiz muvaffaqiyatli yuborildi!");
+        document.getElementById("modal-bid").classList.add("hidden");
+      });
+
+      // Fullscreen Map Modal with HD Tiles
+      document.getElementById("btn-fullscreen-map").addEventListener("click", () => {
+        document.getElementById("modal-fullscreen-map").classList.remove("hidden");
+        setTimeout(() => {
+          const fsMapNode = document.getElementById("fullscreen-map-node");
+          fsMapNode.innerHTML = "";
+
+          const fsGoogleStreets = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { maxZoom: 20 });
+          const fsGoogleSat = L.tileLayer('https://mt1.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}', { maxZoom: 20 });
+
+          const fsMap = L.map("fullscreen-map-node", {
+            layers: [fsGoogleStreets], attributionControl: false
+          }).setView(originCoords, 7);
+
+          L.control.layers({ '🗺️ Ko\'cha': fsGoogleStreets, '🛰️ Sputnik': fsGoogleSat }, null, { position: 'topright' }).addTo(fsMap);
+
+          L.marker(originCoords, { icon: createSvgIcon('#10b981', '📦') }).addTo(fsMap);
+          L.marker(destCoords, { icon: createSvgIcon('#f43f5e', '📍') }).addTo(fsMap);
+          L.polyline([originCoords, destCoords], { color: '#3b82f6', weight: 5, dashArray: '12, 8' }).addTo(fsMap);
+          fsMap.fitBounds(L.latLngBounds([originCoords, destCoords]), { padding: [60, 60] });
+        }, 250);
+      });
+    });
+  </script>
+</body>
+</html>

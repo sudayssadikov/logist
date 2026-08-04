@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haydovchi Profili - LogiFlow SaaS</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans">
+
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-800/80 px-4 lg:px-8 py-3.5 flex items-center justify-between">
+    <a href="../index.html" class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white font-bold">
+        <i class="fa-solid fa-truck-fast text-lg"></i>
+      </div>
+      <span class="text-lg font-extrabold text-white">Logi<span class="text-blue-500">Flow</span></span>
+    </a>
+    <a href="javascript:history.back()" class="btn-secondary text-xs px-4 py-2 rounded-xl flex items-center gap-2">
+      <i class="fa-solid fa-arrow-left"></i> Orqaga
+    </a>
+  </header>
+
+  <main class="flex-1 container mx-auto px-4 py-6 max-w-5xl space-y-6">
+    <!-- Driver Hero Card -->
+    <div class="glass-card rounded-3xl p-6 lg:p-8 border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="flex items-center gap-5">
+        <div class="w-24 h-24 rounded-3xl bg-emerald-600/20 text-emerald-400 font-black text-3xl flex items-center justify-center border border-emerald-500/30 relative" id="drv-avatar">
+          D
+          <span class="absolute bottom-0 right-0 w-5 h-5 rounded-full bg-emerald-500 border-2 border-slate-950" title="Faol Yo'lda"></span>
+        </div>
+        <div>
+          <h1 id="drv-name" class="text-2xl font-black text-white">Haydovchi Ismi</h1>
+          <p id="drv-company" class="text-xs text-slate-400 font-semibold mb-2"><i class="fa-solid fa-building text-blue-400 mr-1"></i> Tashuvchi Kompaniya</p>
+          <div class="flex items-center gap-2" id="drv-badges">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Bo'sh / Tayyor</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30"><i class="fa-solid fa-star"></i> 4.9 Baho</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button class="btn-primary text-xs px-5 py-3 rounded-2xl font-bold flex items-center gap-2">
+          <i class="fa-solid fa-phone"></i> Qo'ng'iroq Qilish
+        </button>
+        <button class="btn-secondary text-xs px-5 py-3 rounded-2xl font-bold flex items-center gap-2">
+          <i class="fa-solid fa-comments"></i> Xabar
+        </button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4" id="drv-stats-container"></div>
+
+    <!-- Details Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      
+      <!-- Truck & License Info -->
+      <div class="glass-card rounded-3xl p-6 border border-slate-800 space-y-4">
+        <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+          <i class="fa-solid fa-truck text-blue-400"></i> Transport va Litsenziya
+        </h3>
+        <div class="space-y-3 text-xs">
+          <div class="flex justify-between py-2 border-b border-slate-800">
+            <span class="text-slate-400">Davlat Raqami:</span>
+            <strong id="drv-plate" class="text-white">01 A 777 AA</strong>
+          </div>
+          <div class="flex justify-between py-2 border-b border-slate-800">
+            <span class="text-slate-400">Transport Turi:</span>
+            <strong id="drv-truck-type" class="text-white">Refrigerated Trailer</strong>
+          </div>
+          <div class="flex justify-between py-2 border-b border-slate-800">
+            <span class="text-slate-400">Yuk Ko'tarish Sig'imi:</span>
+            <strong id="drv-capacity" class="text-white">22,000 kg</strong>
+          </div>
+          <div class="flex justify-between py-2 border-b border-slate-800">
+            <span class="text-slate-400">Haydovchilik Guvohnomasi:</span>
+            <strong id="drv-license" class="text-white">Toifa C + E</strong>
+          </div>
+          <div class="flex justify-between py-2">
+            <span class="text-slate-400">Sug'urta Amal Qilish Muddati:</span>
+            <strong id="drv-insurance" class="text-emerald-400">2027-12-31 gacha</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Experience & Languages -->
+      <div class="glass-card rounded-3xl p-6 border border-slate-800 space-y-4">
+        <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+          <i class="fa-solid fa-user-check text-emerald-400"></i> Tajriba va Tillar
+        </h3>
+        <div class="space-y-3 text-xs">
+          <div class="flex justify-between py-2 border-b border-slate-800">
+            <span class="text-slate-400">Haydovchilik Staji:</span>
+            <strong id="drv-experience" class="text-white">8 yil</strong>
+          </div>
+          <div class="flex justify-between py-2 border-b border-slate-800">
+            <span class="text-slate-400">Biladigan Tillari:</span>
+            <strong id="drv-languages" class="text-white">O'zbekcha, Ruscha</strong>
+          </div>
+          <div class="flex justify-between py-2 border-b border-slate-800">
+            <span class="text-slate-400">Maxsus Sertifikatlar:</span>
+            <strong id="drv-certs" class="text-white">ADR Hazmat, CMR International</strong>
+          </div>
+          <div class="flex justify-between py-2">
+            <span class="text-slate-400">Xalqaro Qatnov Tajribasi:</span>
+            <strong class="text-blue-400">O'zbekiston, Qozog'iston, Qirg'iziston</strong>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/services/storage.js"></script>
+  <script src="../assets/js/services/driverService.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const driverId = params.get("id") || "DRV-1000";
+
+      const drv = driverService.getDriverById(driverId) || driverService.getDrivers()[0];
+      if (!drv) return;
+
+      document.getElementById("drv-name").textContent = `${drv.firstName} ${drv.lastName}`;
+      document.getElementById("drv-company").innerHTML = `<i class="fa-solid fa-building text-blue-400 mr-1"></i> ${drv.companyName || 'Tashuvchi Fleet'}`;
+      document.getElementById("drv-avatar").textContent = drv.firstName.charAt(0);
+
+      document.getElementById("drv-plate").textContent = drv.truckPlate || "01 A 777 AA";
+      document.getElementById("drv-truck-type").textContent = drv.truckType || "Refrigerated Trailer";
+      document.getElementById("drv-capacity").textContent = `${(drv.capacity || 20000).toLocaleString()} kg`;
+      document.getElementById("drv-license").textContent = drv.drivingLicense || "Toifa C + E";
+      document.getElementById("drv-insurance").textContent = `${drv.insuranceExpiry || '2027-12-31'} gacha`;
+      document.getElementById("drv-experience").textContent = `${drv.experience || 5} yil`;
+      document.getElementById("drv-languages").textContent = (drv.languages || ["O'zbekcha", "Ruscha"]).join(", ");
+      document.getElementById("drv-certs").textContent = (drv.certificates || ["ADR Hazmat"]).join(", ");
+
+      document.getElementById("drv-stats-container").innerHTML = `
+        ${components.statCard({ label: "Platforma Bahosi", value: `${drv.rating || 4.9} ★`, icon: "fa-star", color: "text-amber-400", bgColor: "bg-amber-500/10" })}
+        ${components.statCard({ label: "Muvaffaqiyatli Safarlar", value: (drv.completedTrips || 85).toLocaleString(), icon: "fa-route", color: "text-emerald-400", bgColor: "bg-emerald-500/10" })}
+        ${components.statCard({ label: "Sharhlar Soni", value: drv.reviewCount || 32, icon: "fa-comment", color: "text-blue-400", bgColor: "bg-blue-500/10" })}
+        ${components.statCard({ label: "Yo'l Tajribasi", value: `${drv.experience || 8} Yil`, icon: "fa-clock-rotate-left", color: "text-indigo-400", bgColor: "bg-indigo-500/10" })}
+      `;
+    });
+  </script>
+</body>
+</html>

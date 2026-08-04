@@ -1,0 +1,41 @@
+{
+  "name": "LogiFlow Enterprise Logistics Platform",
+  "short_name": "LogiFlow",
+  "description": "Next-Generation Global Digital Freight & Fleet Management SaaS Platform",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3063/3063822.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3063/3063822.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "New Freight",
+      "short_name": "New Freight",
+      "description": "Post a new freight load",
+      "url": "./factory.html?action=new-freight",
+      "icons": [{ "src": "https://cdn-icons-png.flaticon.com/512/3063/3063822.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Carrier Hub",
+      "short_name": "Carriers",
+      "description": "Find loads & smart matching",
+      "url": "./carrier.html",
+      "icons": [{ "src": "https://cdn-icons-png.flaticon.com/512/3063/3063822.png", "sizes": "192x192" }]
+    }
+  ],
+  "categories": ["business", "logistics", "productivity", "utilities"]
+}

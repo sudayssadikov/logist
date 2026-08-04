@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kompaniya Profili - LogiFlow SaaS</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-800/80 px-4 lg:px-8 py-3.5 flex items-center justify-between">
+    <a href="../index.html" class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white font-bold shadow-lg shadow-blue-500/30">
+        <i class="fa-solid fa-truck-fast text-lg"></i>
+      </div>
+      <span class="text-lg font-extrabold text-white">Logi<span class="text-blue-500">Flow</span></span>
+    </a>
+    <a href="javascript:history.back()" class="btn-secondary text-xs px-4 py-2 rounded-xl flex items-center gap-2">
+      <i class="fa-solid fa-arrow-left"></i> Orqaga
+    </a>
+  </header>
+
+  <main class="flex-1 container mx-auto px-4 py-6 max-w-6xl space-y-6">
+    <!-- Cover Banner & Company Header -->
+    <div class="glass-card rounded-3xl overflow-hidden border border-slate-800 relative">
+      <!-- Cover background image gradient -->
+      <div class="h-48 lg:h-64 bg-gradient-to-r from-blue-900 via-indigo-950 to-slate-900 relative p-6 flex items-end">
+        <div class="absolute inset-0 bg-blue-600/10 backdrop-blur-xs"></div>
+      </div>
+      
+      <div class="px-6 lg:px-8 pb-6 pt-0 relative flex flex-col md:flex-row md:items-end justify-between gap-6 -mt-16">
+        <div class="flex items-end gap-5">
+          <div class="w-28 h-28 rounded-3xl bg-slate-900 border-4 border-slate-950 text-blue-400 font-black text-4xl flex items-center justify-center shadow-2xl shadow-blue-500/20" id="comp-avatar">
+            C
+          </div>
+          <div class="mb-1">
+            <div class="flex items-center gap-2">
+              <h1 id="comp-name" class="text-2xl font-black text-white">Kompaniya Nomi</h1>
+              <span class="text-emerald-400 text-lg" title="Tasdiqlangan Kompaniya"><i class="fa-solid fa-circle-check"></i></span>
+            </div>
+            <p id="comp-type" class="text-xs text-slate-400 font-semibold"><i class="fa-solid fa-building text-blue-400 mr-1"></i> Sanoat Zavodi / Yuk Egasi</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button class="btn-primary text-xs px-5 py-2.5 rounded-xl font-bold flex items-center gap-2">
+            <i class="fa-solid fa-comments"></i> Xabar Yozish
+          </button>
+          <button class="btn-secondary text-xs px-4 py-2.5 rounded-xl font-bold">
+            <i class="fa-solid fa-share-nodes"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Company Stats Cards -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4" id="comp-stats-container">
+      <!-- Generated via JS -->
+    </div>
+
+    <!-- Details Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- Main Content (8 cols) -->
+      <div class="lg:col-span-8 space-y-6">
+        
+        <!-- About -->
+        <div class="glass-card rounded-3xl p-6 border border-slate-800">
+          <h3 class="text-base font-extrabold text-white mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-circle-info text-blue-400"></i> Kompaniya Haqida
+          </h3>
+          <p id="comp-description" class="text-xs text-slate-300 leading-relaxed"></p>
+        </div>
+
+        <!-- Certificates & Licenses -->
+        <div class="glass-card rounded-3xl p-6 border border-slate-800">
+          <h3 class="text-base font-extrabold text-white mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-certificate text-amber-400"></i> Sertifikatlar va Litsenziyalar
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="comp-certs-grid">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Company Gallery -->
+        <div class="glass-card rounded-3xl p-6 border border-slate-800">
+          <h3 class="text-base font-extrabold text-white mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-images text-indigo-400"></i> Fotogalereya va Omborlar
+          </h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            <div class="h-32 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col items-center justify-center text-slate-500">
+              <i class="fa-solid fa-warehouse text-3xl mb-1"></i>
+              <span class="text-[10px]">Markaziy Ombor</span>
+            </div>
+            <div class="h-32 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col items-center justify-center text-slate-500">
+              <i class="fa-solid fa-truck-ramp-box text-3xl mb-1"></i>
+              <span class="text-[10px]">Yuklash Hududi</span>
+            </div>
+            <div class="h-32 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col items-center justify-center text-slate-500">
+              <i class="fa-solid fa-boxes-packing text-3xl mb-1"></i>
+              <span class="text-[10px]">Qadoqlash Tizimi</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Sidebar (4 cols) -->
+      <div class="lg:col-span-4 space-y-6">
+        
+        <!-- Contact Info Card -->
+        <div class="glass-card rounded-3xl p-6 border border-slate-800">
+          <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Aloqa Ma'lumotlari</h3>
+          <div class="space-y-3 text-xs">
+            <div class="flex items-start gap-3">
+              <i class="fa-solid fa-location-dot text-blue-400 mt-1"></i>
+              <div>
+                <span class="text-slate-500 block text-[10px]">Manzil</span>
+                <span id="comp-address" class="font-bold text-white">Tashkent, Uzbekistan</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 pt-2 border-t border-slate-800">
+              <i class="fa-solid fa-phone text-emerald-400 mt-1"></i>
+              <div>
+                <span class="text-slate-500 block text-[10px]">Telefon</span>
+                <span id="comp-phone" class="font-bold text-white">+998 71 200 10 30</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 pt-2 border-t border-slate-800">
+              <i class="fa-solid fa-envelope text-indigo-400 mt-1"></i>
+              <div>
+                <span class="text-slate-500 block text-[10px]">E-pochta</span>
+                <span id="comp-email" class="font-bold text-white">info@company.uz</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 pt-2 border-t border-slate-800">
+              <i class="fa-solid fa-globe text-cyan-400 mt-1"></i>
+              <div>
+                <span class="text-slate-500 block text-[10px]">Veb-sayt</span>
+                <a id="comp-website" href="#" class="font-bold text-blue-400 hover:underline">www.company.uz</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Business Hours -->
+        <div class="glass-card rounded-3xl p-6 border border-slate-800">
+          <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Ish Vaqtlari</h3>
+          <div class="space-y-2 text-xs" id="comp-hours-container">
+            <p class="flex justify-between text-slate-300"><span>Dushanba - Juma:</span> <strong class="text-white">09:00 - 18:00</strong></p>
+            <p class="flex justify-between text-slate-300"><span>Shanba:</span> <strong class="text-white">10:00 - 14:00</strong></p>
+            <p class="flex justify-between text-slate-300"><span>Yakshanba:</span> <strong class="text-rose-400">Dam olish kuni</strong></p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/services/storage.js"></script>
+  <script src="../assets/js/services/companyService.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const companyId = params.get("id") || "COMP-1000";
+
+      const comp = companyService.getCompanyById(companyId) || companyService.getCompanies()[0];
+      if (!comp) return;
+
+      document.getElementById("comp-name").textContent = comp.name;
+      document.getElementById("comp-type").innerHTML = `<i class="fa-solid fa-building text-blue-400 mr-1"></i> ${comp.type || 'Kompaniya'}`;
+      document.getElementById("comp-avatar").textContent = comp.name.charAt(0);
+      document.getElementById("comp-description").textContent = comp.description || "Ushbu kompaniya bo'yicha ma'lumotlar kiritilmagan.";
+
+      document.getElementById("comp-address").textContent = comp.address || comp.city;
+      document.getElementById("comp-phone").textContent = comp.phone || "+998 71 200 00 00";
+      document.getElementById("comp-email").textContent = comp.email || "info@company.uz";
+      document.getElementById("comp-website").textContent = comp.website || "www.company.uz";
+
+      // Stats
+      document.getElementById("comp-stats-container").innerHTML = `
+        ${components.statCard({ label: "Platforma Bahosi", value: `${comp.rating || 4.8} ★`, icon: "fa-star", color: "text-amber-400", bgColor: "bg-amber-500/10" })}
+        ${components.statCard({ label: "Muvaffaqiyatli Yuklar", value: (comp.completedDeliveries || 120).toLocaleString(), icon: "fa-boxes-stacked", color: "text-emerald-400", bgColor: "bg-emerald-500/10" })}
+        ${components.statCard({ label: "Faol E'lonlar", value: comp.activeFreight || 5, icon: "fa-truck-moving", color: "text-blue-400", bgColor: "bg-blue-500/10" })}
+        ${components.statCard({ label: "Xodimlar Soni", value: comp.employeeCount || 45, icon: "fa-users", color: "text-indigo-400", bgColor: "bg-indigo-500/10" })}
+      `;
+
+      // Certs
+      const certs = comp.certificates || ["ISO 9001:2015", "ADR Transport Litsenziyasi", "Sug'urta Sertifikati"];
+      document.getElementById("comp-certs-grid").innerHTML = certs.map(c => `
+        <div class="p-3 rounded-2xl bg-slate-900 border border-slate-800 flex items-center gap-3">
+          <div class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
+            <i class="fa-solid fa-award"></i>
+          </div>
+          <span class="text-xs font-bold text-white">${c}</span>
+        </div>
+      `).join('');
+    });
+  </script>
+</body>
+</html>

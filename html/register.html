@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title data-i18n="registerTitle">Register | LogiFlow Platform</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="../assets/css/main.css"/>
+</head>
+<body class="bg-slate-50 dark:bg-[#050816] text-slate-900 dark:text-slate-100 min-h-screen flex flex-col justify-between">
+
+  <header class="p-6 flex items-center justify-between max-w-7xl w-full mx-auto">
+    <a href="../index.html" class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white text-xl font-bold">
+        <i class="fa-solid fa-truck-fast"></i>
+      </div>
+      <span class="text-xl font-extrabold text-slate-900 dark:text-white" data-i18n="brandName">LogiFlow</span>
+    </a>
+
+    <div class="flex items-center gap-3">
+      <div class="flex items-center bg-slate-200 dark:bg-slate-800 rounded-xl px-2 py-1 text-xs">
+        <i class="fa-solid fa-globe mr-1 text-blue-500"></i>
+        <select class="lang-selector bg-transparent outline-none cursor-pointer">
+          <option value="uz">UZ</option>
+          <option value="en">EN</option>
+          <option value="ru">RU</option>
+        </select>
+      </div>
+
+      <button class="theme-toggle-btn w-9 h-9 rounded-xl glass-panel flex items-center justify-center">
+        <i class="fa-solid fa-sun text-amber-400"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-2xl w-full mx-auto px-4 py-8 flex-1">
+    <div class="glass-card rounded-3xl p-8 shadow-2xl border border-slate-200 dark:border-slate-800">
+      
+      <div class="mb-6 space-y-1 text-center">
+        <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white" data-i18n="registerTitle">Create an Account</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="registerSubtitle">Join the digital global freight network in minutes</p>
+      </div>
+
+      <form id="register-form" class="space-y-4">
+        
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2" data-i18n="roleSelectTitle">Choose your role on the platform</label>
+          <div class="grid grid-cols-3 gap-3">
+            <label class="role-option glass-panel p-3 rounded-2xl border border-blue-500/40 text-center cursor-pointer hover:border-blue-500 transition-all flex flex-col items-center">
+              <input type="radio" name="role" value="Factory" checked class="hidden"/>
+              <i class="fa-solid fa-industry text-blue-500 text-lg mb-1"></i>
+              <span class="text-[11px] font-bold block" data-i18n="roleFactory">Factory</span>
+            </label>
+
+            <label class="role-option glass-panel p-3 rounded-2xl border border-slate-700 text-center cursor-pointer hover:border-blue-500 transition-all flex flex-col items-center opacity-70">
+              <input type="radio" name="role" value="Carrier" class="hidden"/>
+              <i class="fa-solid fa-truck-moving text-emerald-500 text-lg mb-1"></i>
+              <span class="text-[11px] font-bold block" data-i18n="roleCarrier">Carrier</span>
+            </label>
+
+            <label class="role-option glass-panel p-3 rounded-2xl border border-slate-700 text-center cursor-pointer hover:border-blue-500 transition-all flex flex-col items-center opacity-70">
+              <input type="radio" name="role" value="Administrator" class="hidden"/>
+              <i class="fa-solid fa-user-shield text-amber-500 text-lg mb-1"></i>
+              <span class="text-[11px] font-bold block" data-i18n="roleAdmin">Admin</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1" data-i18n="firstName">First Name</label>
+            <input type="text" id="reg-firstname" required class="w-full glass-input px-4 py-3 rounded-xl text-xs" placeholder="e.g. Jasur"/>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1" data-i18n="lastName">Last Name</label>
+            <input type="text" id="reg-lastname" required class="w-full glass-input px-4 py-3 rounded-xl text-xs" placeholder="e.g. Tursunov"/>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1" data-i18n="phoneNumber">Phone Number</label>
+            <input type="tel" id="reg-phone" required class="w-full glass-input px-4 py-3 rounded-xl text-xs" placeholder="+998 90 123 45 67"/>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1" data-i18n="username">Username</label>
+            <input type="text" id="reg-username" required class="w-full glass-input px-4 py-3 rounded-xl text-xs" placeholder="e.g. jasur_factory"/>
+          </div>
+        </div>
+
+        <!-- Password & Strength Meter -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1" data-i18n="password">Password</label>
+            <div class="relative">
+              <input type="password" id="reg-password" required class="w-full glass-input px-4 py-3 pr-10 rounded-xl text-xs" placeholder="••••••••"/>
+            </div>
+            <!-- Password Strength Bar -->
+            <div class="mt-2 flex items-center gap-2">
+              <div id="strength-bar" class="h-1.5 flex-1 rounded-full bg-slate-800 transition-all"></div>
+              <span id="strength-label" class="text-[10px] font-bold text-slate-400">Strength</span>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1" data-i18n="confirmPassword">Confirm Password</label>
+            <div class="relative">
+              <input type="password" id="reg-confirm-password" required class="w-full glass-input px-4 py-3 pr-10 rounded-xl text-xs" placeholder="••••••••"/>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <label class="flex items-center gap-2 cursor-pointer text-xs">
+            <input type="checkbox" id="reg-terms" required checked class="rounded border-slate-700 bg-slate-800 text-blue-600"/>
+            <span data-i18n="acceptTerms">I accept terms of service and privacy policy</span>
+          </label>
+        </div>
+
+        <button type="submit" class="w-full btn-primary py-3.5 rounded-xl text-xs font-bold transition-transform active:scale-95 mt-2" data-i18n="registerBtn">
+          Sign Up
+        </button>
+      </form>
+
+      <div class="mt-6 text-center text-xs text-slate-500">
+        <span data-i18n="alreadyHaveAccount">Already have an account?</span>
+        <a href="login.html" class="text-blue-500 font-bold hover:underline ml-1" data-i18n="navLogin">Sign In</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="p-4 text-center text-xs text-slate-500">
+    &copy; 2026 LogiFlow Logistics.
+  </footer>
+
+  <script src="../assets/js/translations.js"></script>
+  <script src="../assets/js/theme.js"></script>
+
+  <!-- Service Layer -->
+  <script src="../assets/js/services/storage.js"></script>
+  <script src="../assets/js/services/authService.js"></script>
+
+  <script src="../assets/js/auth.js"></script>
+  <script>
+    const passwordInput = document.getElementById("reg-password");
+    const strengthBar = document.getElementById("strength-bar");
+    const strengthLabel = document.getElementById("strength-label");
+
+    passwordInput.addEventListener("input", (e) => {
+      const info = authService.checkPasswordStrength(e.target.value);
+      strengthBar.className = `h-1.5 flex-1 rounded-full ${info.color} transition-all`;
+      strengthLabel.textContent = info.label;
+    });
+
+    document.getElementById("register-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const role = document.querySelector("input[name='role']:checked").value;
+      const formData = {
+        firstName: document.getElementById("reg-firstname").value,
+        lastName: document.getElementById("reg-lastname").value,
+        phone: document.getElementById("reg-phone").value,
+        username: document.getElementById("reg-username").value,
+        password: document.getElementById("reg-password").value,
+        confirmPassword: document.getElementById("reg-confirm-password").value,
+        role: role
+      };
+
+      const res = authService.register(formData);
+      if (res.success) {
+        alert(i18n.getTranslation("regSuccess"));
+        window.location.href = res.redirectUrl;
+      } else {
+        alert(i18n.getTranslation(res.messageKey));
+      }
+    });
+  </script>
+</body>
+</html>

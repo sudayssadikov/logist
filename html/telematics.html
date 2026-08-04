@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google" content="notranslate">
+  <title data-i18n="telematicsTitle">Transport Parki va Telemetriya Nazorati — LogiFlow Enterprise</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="bg-slate-50 dark:bg-[#050816] text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- TOP GLASS NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 glass-nav px-3 sm:px-6 lg:px-8 py-3.5 border-b border-slate-800/80 transition-all">
+    <div class="max-w-[1440px] w-full mx-auto flex items-center justify-between gap-4 sm:gap-6">
+      
+      <!-- LEFT ZONE: Brand Logo & Navigation Links -->
+      <div class="flex items-center gap-6 xl:gap-8">
+        <a href="../index.html" class="flex items-center gap-3 group shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-emerald-400 flex items-center justify-center text-white text-xl font-black shadow-lg shadow-blue-500/30 group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-truck-fast"></i>
+          </div>
+          <span class="text-xl font-extrabold tracking-tight text-white" data-i18n="brandName">LogiFlow</span>
+        </a>
+
+        <div class="hidden xl:block h-5 w-px bg-slate-800"></div>
+
+        <nav class="hidden lg:flex items-center gap-4 xl:gap-6 text-xs font-bold text-slate-400 whitespace-nowrap shrink-0">
+          <a href="../index.html" class="hover:text-blue-400 transition-colors py-1 whitespace-nowrap" data-i18n="navHome">Bosh sahifa</a>
+          <a href="analytics.html" class="hover:text-blue-400 transition-colors py-1 whitespace-nowrap" data-i18n="analyticsTitle">Analitika</a>
+          <a href="telematics.html" class="text-blue-400 font-extrabold py-1 whitespace-nowrap" data-i18n="telematicsTitle">Telemetriya</a>
+          <a href="chat.html" class="hover:text-blue-400 transition-colors py-1 whitespace-nowrap" data-i18n="chatTitle">Direct Chat</a>
+          <a href="invoices.html" class="hover:text-blue-400 transition-colors py-1 whitespace-nowrap" data-i18n="dashInvoicesNav">Invoyslar</a>
+          <a href="settings.html" class="hover:text-blue-400 transition-colors py-1 whitespace-nowrap" data-i18n="navSettings">Sozlamalar</a>
+        </nav>
+      </div>
+
+      <!-- CENTER ZONE: Global Search Button -->
+      <div class="hidden md:flex flex-1 max-w-xs lg:max-w-sm justify-center">
+        <button onclick="shortcuts.openGlobalSearchModal()" class="w-full flex items-center justify-between px-3.5 py-2 rounded-xl glass-panel border border-slate-800 text-xs text-slate-400 hover:text-white transition-all">
+          <div class="flex items-center gap-2.5 overflow-hidden">
+            <i class="fa-solid fa-magnifying-glass text-blue-400 text-xs"></i>
+            <span class="truncate" data-i18n-placeholder="searchPlaceholder">Quick Search...</span>
+          </div>
+          <kbd class="px-2 py-0.5 rounded bg-slate-800 text-[10px] font-mono text-slate-400 border border-slate-700/80">Ctrl+K</kbd>
+        </button>
+      </div>
+
+      <!-- RIGHT ZONE: Notification, Theme, & Language Switcher at Far Right -->
+      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <button onclick="shortcuts.toggleNotificationsModal()" class="w-9 h-9 rounded-xl glass-panel flex items-center justify-center relative border border-slate-800" title="Notification Center">
+          <i class="fa-regular fa-bell text-slate-300 text-sm"></i>
+          <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center">3</span>
+        </button>
+
+        <button class="theme-toggle-btn w-9 h-9 rounded-xl glass-panel flex items-center justify-center border border-slate-800">
+          <i class="fa-solid fa-sun text-amber-400 text-sm"></i>
+        </button>
+
+        <div class="hidden sm:block h-5 w-px bg-slate-800 mx-0.5"></div>
+
+        <a href="login.html" class="hidden sm:inline-flex btn-secondary px-4 py-2 rounded-xl text-xs font-bold" data-i18n="navLogin">Login</a>
+        <a href="register.html" class="btn-primary px-4 sm:px-5 py-2 rounded-xl text-xs font-bold shadow-lg shadow-blue-600/20" data-i18n="navRegister">Register</a>
+
+        <div class="h-5 w-px bg-slate-800 mx-0.5"></div>
+
+        <div class="relative flex items-center bg-slate-900 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs font-semibold hover:border-slate-700">
+          <i class="fa-solid fa-globe mr-1.5 text-blue-400 text-xs"></i>
+          <select class="lang-selector bg-transparent outline-none cursor-pointer text-slate-200 text-xs font-bold">
+            <option value="uz">UZ</option>
+            <option value="en">EN</option>
+            <option value="ru">RU</option>
+          </select>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN TELEMATICS CONTAINER -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    
+    <!-- PAGE TITLE & ACTIONS BAR -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800/80">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight flex items-center gap-3" data-i18n="telematicsTitle">
+          <i class="fa-solid fa-truck-microchip text-blue-500"></i> Transport Parki va Telemetriya Nazorati
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="telematicsSubtitle">Yoqilg'i sarfi, shinalar bosimi, dvigatel OBD-II kodlari va tachograf dam olish rejimining real-vaqt nazorati.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button onclick="scanObdSystems()" class="px-4 py-2 rounded-xl glass-panel border border-slate-800 text-slate-300 hover:text-white text-xs font-bold flex items-center gap-2 transition-all">
+          <i class="fa-solid fa-microchip text-amber-400"></i>
+          <span data-i18n="telematicsScanObd">OBD-II Skanerlash</span>
+        </button>
+
+        <button onclick="exportTelematicsLog()" class="px-4 py-2 rounded-xl glass-panel border border-slate-800 text-slate-300 hover:text-white text-xs font-bold flex items-center gap-2 transition-all">
+          <i class="fa-solid fa-download text-blue-400"></i>
+          <span data-i18n="telematicsExportReport">Logini Yuklash</span>
+        </button>
+
+        <button onclick="addNewVehicleModal()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center gap-2 shadow-lg shadow-blue-600/20 transition-all">
+          <i class="fa-solid fa-plus"></i>
+          <span data-i18n="telematicsAddVehicle">Yangi Transport</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 4 TELEMATICS SUMMARY KPI CARDS -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      
+      <!-- KPI 1: Active Fleet -->
+      <div class="glass-card p-5 rounded-3xl border border-slate-800 hover-lift relative overflow-hidden">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold text-slate-400" data-i18n="telematicsActiveFleet">Faol Transport Parki</span>
+          <div class="w-8 h-8 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-sm">
+            <i class="fa-solid fa-truck"></i>
+          </div>
+        </div>
+        <div class="text-2xl font-black text-white">48 / 52</div>
+        <div class="flex items-center gap-1.5 mt-2 text-[11px] font-bold text-emerald-400">
+          <i class="fa-solid fa-circle-check"></i>
+          <span>92.3% Reysda (Active Deployment)</span>
+        </div>
+      </div>
+
+      <!-- KPI 2: Avg Fuel Consumption -->
+      <div class="glass-card p-5 rounded-3xl border border-slate-800 hover-lift relative overflow-hidden">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold text-slate-400" data-i18n="telematicsFuelEff">O'rtacha Yoqilg'i Sarfi</span>
+          <div class="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-sm">
+            <i class="fa-solid fa-gas-pump"></i>
+          </div>
+        </div>
+        <div class="text-2xl font-black text-white">28.4 L/100km</div>
+        <div class="flex items-center gap-1.5 mt-2 text-[11px] font-bold text-emerald-400">
+          <i class="fa-solid fa-leaf"></i>
+          <span>Eco-Driving Score: 94%</span>
+        </div>
+      </div>
+
+      <!-- KPI 3: Tachograph Rest Compliance -->
+      <div class="glass-card p-5 rounded-3xl border border-slate-800 hover-lift relative overflow-hidden">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold text-slate-400" data-i18n="telematicsTachograph">Tachograf Quyosh Rejimi</span>
+          <div class="w-8 h-8 rounded-xl bg-violet-500/10 text-violet-400 flex items-center justify-center text-sm">
+            <i class="fa-solid fa-bed"></i>
+          </div>
+        </div>
+        <div class="text-2xl font-black text-white">100% Qonuniy</div>
+        <div class="flex items-center gap-1.5 mt-2 text-[11px] font-bold text-violet-400">
+          <i class="fa-solid fa-shield-check"></i>
+          <span>0 ta Qoidabuzarlik</span>
+        </div>
+      </div>
+
+      <!-- KPI 4: Active OBD-II Alerts -->
+      <div class="glass-card p-5 rounded-3xl border border-slate-800 hover-lift relative overflow-hidden">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold text-slate-400" data-i18n="telematicsObdAlerts">OBD-II Ogohlantirishlar</span>
+          <div class="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-sm">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+        </div>
+        <div class="text-2xl font-black text-white">2 ta Alert</div>
+        <div class="flex items-center gap-1.5 mt-2 text-[11px] font-bold text-amber-400">
+          <i class="fa-solid fa-wrench"></i>
+          <span>1 Shina, 1 Yog' filtri xabari</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- LIVE TRUCK TELEMATICS CARDS GRID -->
+    <div class="space-y-6">
+      <h2 class="text-lg font-bold text-white flex items-center gap-2">
+        <i class="fa-solid fa-satellite-dish text-blue-400"></i> Jonli Telemetriya Holati (Live Vehicle Telemetry)
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- TRUCK 1: DAF XF 530 -->
+        <div class="glass-card p-6 rounded-3xl border border-slate-800 space-y-5 hover:border-slate-700 transition-all">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-bold text-white">DAF XF 530 Super Space</h3>
+              <p class="text-xs text-slate-400 font-mono">01 | 777 AAA • Haydovchi: Jasur R.</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-bold" data-i18n="telematicsTruckInTransit">Yo'lda (In Transit)</span>
+          </div>
+
+          <div class="space-y-3 pt-2">
+            <!-- Fuel Bar -->
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span class="text-slate-400" data-i18n="telematicsFuelLevel">Yoqilg'i Darajasi</span>
+                <span class="text-emerald-400 font-bold">84% (420 L)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                <div class="h-full bg-emerald-500 rounded-full" style="width: 84%"></div>
+              </div>
+            </div>
+
+            <!-- Tachograph Timer -->
+            <div class="p-3 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-xs">
+              <div class="flex justify-between items-center text-blue-300 font-bold mb-1">
+                <span data-i18n="telematicsDriverRest">Tachograf Dam Olish Vaqti</span>
+                <span>1h 40m qoldi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TRUCK 2: VOLVO FH16 -->
+        <div class="glass-card p-6 rounded-3xl border border-slate-800 space-y-5 hover:border-slate-700 transition-all">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-bold text-white">Volvo FH16 750 Globetrotter</h3>
+              <p class="text-xs text-slate-400 font-mono">01 | 333 BBB • Haydovchi: Alisher Q.</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 text-xs font-bold" data-i18n="telematicsTruckLoading">Yuklanmoqda (Loading)</span>
+          </div>
+
+          <div class="space-y-3 pt-2">
+            <!-- Fuel Bar -->
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span class="text-slate-400" data-i18n="telematicsFuelLevel">Yoqilg'i Darajasi</span>
+                <span class="text-blue-400 font-bold">62% (310 L)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                <div class="h-full bg-blue-500 rounded-full" style="width: 62%"></div>
+              </div>
+            </div>
+
+            <!-- Tachograph Timer -->
+            <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-xs">
+              <div class="flex justify-between items-center text-emerald-300 font-bold mb-1">
+                <span data-i18n="telematicsDriverRest">Tachograf Dam Olish Vaqti</span>
+                <span>Tavsiya qilindi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TRUCK 3: MAN TGX -->
+        <div class="glass-card p-6 rounded-3xl border border-amber-500/30 space-y-5 hover:border-amber-500/50 transition-all relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-bold text-white">MAN TGX 18.500 Efficient</h3>
+              <p class="text-xs text-slate-400 font-mono">01 | 999 CCC • Haydovchi: Umidjon S.</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 text-xs font-bold" data-i18n="telematicsTruckAlert">Ogohlantirish (Alert)</span>
+          </div>
+
+          <div class="space-y-3 pt-2">
+            <!-- Fuel Bar -->
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span class="text-slate-400" data-i18n="telematicsFuelLevel">Yoqilg'i Darajasi</span>
+                <span class="text-amber-400 font-bold">45% (225 L)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                <div class="h-full bg-amber-500 rounded-full" style="width: 45%"></div>
+              </div>
+            </div>
+
+            <!-- Tachograph Timer -->
+            <div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs">
+              <div class="flex justify-between items-center text-amber-300 font-bold mb-1">
+                <span data-i18n="telematicsDriverRest">Tachograf Dam Olish Vaqti</span>
+                <span>2h 15m qoldi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- SCRIPTS & INTERACTION LOGIC -->
+  <script src="../assets/js/translations.js?v=1.0.7"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/shortcuts.js"></script>
+
+  <script>
+    function scanObdSystems() {
+      alert("[OBD-II Diagnostic Scanner] Transport parkidagi 52 ta yuk mashinasining elektron bloklari skanerlandi. 2 ta kichik ogohlantirish aniqlandi.");
+    }
+
+    function exportTelematicsLog() {
+      alert("Telemetriya va yoqilg'i loglari CSV faylida saqlandi! (Telematics_Log_2026.csv)");
+    }
+
+    function addNewVehicleModal() {
+      alert("Yangi transport vositasini qo'shish va OBD-II trekerini ulash oynasi ochilmoqda.");
+    }
+  </script>
+</body>
+</html>

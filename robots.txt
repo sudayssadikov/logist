@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /factory.html
+Disallow: /carrier.html
+
+Sitemap: https://logiflow.io/sitemap.xml

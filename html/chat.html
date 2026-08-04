@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google" content="notranslate">
+  <title data-i18n="chatTitle">Jonli Chat va Xabarlashuv — LogiFlow Enterprise</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="bg-slate-50 dark:bg-[#050816] text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- TOP GLASS NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 glass-nav px-3 sm:px-6 lg:px-8 py-3.5 border-b border-slate-800/80 transition-all">
+    <div class="max-w-[1440px] w-full mx-auto flex items-center justify-between gap-4 sm:gap-6">
+      
+      <!-- LEFT ZONE: Brand Logo & Navigation Links -->
+      <div class="flex items-center gap-6 xl:gap-8">
+        <a href="../index.html" class="flex items-center gap-3 group shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-emerald-400 flex items-center justify-center text-white text-xl font-black shadow-lg shadow-blue-500/30 group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-truck-fast"></i>
+          </div>
+          <span class="text-xl font-extrabold tracking-tight text-white" data-i18n="brandName">LogiFlow</span>
+        </a>
+
+        <div class="hidden xl:block h-5 w-px bg-slate-800"></div>
+
+        <nav class="hidden lg:flex items-center gap-4 xl:gap-6 text-xs font-bold text-slate-400 whitespace-nowrap shrink-0">
+          <a href="../index.html" class="hover:text-blue-400 transition-colors py-1 whitespace-nowrap" data-i18n="navHome">Bosh sahifa</a>
+          <a href="analytics.html" class="hover:text-blue-400 transition-colors py-1 whitespace-nowrap" data-i18n="analyticsTitle">Analitika</a>
+          <a href="telematics.html" class="hover:text-blue-400 transition-colors py-1 whitespace-nowrap" data-i18n="telematicsTitle">Telemetriya</a>
+          <a href="chat.html" class="text-blue-400 font-extrabold py-1 whitespace-nowrap" data-i18n="chatTitle">Direct Chat</a>
+          <a href="invoices.html" class="hover:text-blue-400 transition-colors py-1 whitespace-nowrap" data-i18n="dashInvoicesNav">Invoyslar</a>
+          <a href="settings.html" class="hover:text-blue-400 transition-colors py-1 whitespace-nowrap" data-i18n="navSettings">Sozlamalar</a>
+        </nav>
+      </div>
+
+      <!-- CENTER ZONE: Global Search Button -->
+      <div class="hidden md:flex flex-1 max-w-xs lg:max-w-sm justify-center">
+        <button onclick="shortcuts.openGlobalSearchModal()" class="w-full flex items-center justify-between px-3.5 py-2 rounded-xl glass-panel border border-slate-800 text-xs text-slate-400 hover:text-white transition-all">
+          <div class="flex items-center gap-2.5 overflow-hidden">
+            <i class="fa-solid fa-magnifying-glass text-blue-400 text-xs"></i>
+            <span class="truncate" data-i18n-placeholder="searchPlaceholder">Quick Search...</span>
+          </div>
+          <kbd class="px-2 py-0.5 rounded bg-slate-800 text-[10px] font-mono text-slate-400 border border-slate-700/80">Ctrl+K</kbd>
+        </button>
+      </div>
+
+      <!-- RIGHT ZONE: Notification, Theme, & Language Switcher at Far Right -->
+      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <button onclick="shortcuts.toggleNotificationsModal()" class="w-9 h-9 rounded-xl glass-panel flex items-center justify-center relative border border-slate-800" title="Notification Center">
+          <i class="fa-regular fa-bell text-slate-300 text-sm"></i>
+          <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center">3</span>
+        </button>
+
+        <button class="theme-toggle-btn w-9 h-9 rounded-xl glass-panel flex items-center justify-center border border-slate-800">
+          <i class="fa-solid fa-sun text-amber-400 text-sm"></i>
+        </button>
+
+        <div class="hidden sm:block h-5 w-px bg-slate-800 mx-0.5"></div>
+
+        <a href="login.html" class="hidden sm:inline-flex btn-secondary px-4 py-2 rounded-xl text-xs font-bold" data-i18n="navLogin">Login</a>
+        <a href="register.html" class="btn-primary px-4 sm:px-5 py-2 rounded-xl text-xs font-bold shadow-lg shadow-blue-600/20" data-i18n="navRegister">Register</a>
+
+        <div class="h-5 w-px bg-slate-800 mx-0.5"></div>
+
+        <div class="relative flex items-center bg-slate-900 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs font-semibold hover:border-slate-700">
+          <i class="fa-solid fa-globe mr-1.5 text-blue-400 text-xs"></i>
+          <select class="lang-selector bg-transparent outline-none cursor-pointer text-slate-200 text-xs font-bold">
+            <option value="uz">UZ</option>
+            <option value="en">EN</option>
+            <option value="ru">RU</option>
+          </select>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN CHAT CONTAINER (INSTAGRAM DIRECT STYLE) -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col">
+    
+    <!-- PAGE TITLE -->
+    <div class="pb-4 mb-4 border-b border-slate-800/80 flex items-center justify-between">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-black text-white tracking-tight flex items-center gap-3" data-i18n="chatTitle">
+          <i class="fa-solid fa-paper-plane text-blue-500"></i> Jonli Chat va Xabarlashuv (Direct Messenger)
+        </h1>
+        <p class="text-xs text-slate-400 mt-1" data-i18n="chatSubtitle">Yuk egalari va tashuvchilar o'rtasida real-vaqt muloqoti, ovozli xabar hamda telefon qo'ng'iroqlari.</p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="text-xs text-emerald-400 font-bold">WebRTC Voice Node Connected</span>
+      </div>
+    </div>
+
+    <!-- 2-COLUMN MESSENGER INTERFACE -->
+    <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 min-h-[580px]">
+      
+      <!-- LEFT COLUMN: CONTACTS & CHAT LIST (4 Cols) -->
+      <div class="lg:col-span-4 glass-card rounded-3xl border border-slate-800 flex flex-col overflow-hidden">
+        
+        <!-- Search & Filter Bar -->
+        <div class="p-4 border-b border-slate-800 space-y-3">
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-500 text-xs"></i>
+            <input type="text" data-i18n-placeholder="chatSearchPlaceholder" placeholder="Suhbatdoshni qidirish..." class="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-4 py-2 text-xs text-white focus:outline-none focus:border-blue-500 transition-colors">
+          </div>
+
+          <!-- Quick Filter Pills -->
+          <div class="flex items-center gap-1 text-[11px] font-bold">
+            <button class="px-3 py-1 rounded-lg bg-blue-600 text-white" data-i18n="chatFilterAll">Barchasi</button>
+            <button class="px-3 py-1 rounded-lg text-slate-400 hover:text-white" data-i18n="chatFilterShippers">Zavodlar</button>
+            <button class="px-3 py-1 rounded-lg text-slate-400 hover:text-white" data-i18n="chatFilterCarriers">Haydovchilar</button>
+          </div>
+        </div>
+
+        <!-- Contact List -->
+        <div class="flex-1 overflow-y-auto divide-y divide-slate-800/50">
+          
+          <!-- Contact 1: Jasur Rahimov (Active Selected) -->
+          <div onclick="selectContact('Jasur Rahimov', 'DAF XF 530 Driver')" class="p-4 bg-blue-600/10 border-l-4 border-blue-500 cursor-pointer flex items-center justify-between hover:bg-blue-600/15 transition-all">
+            <div class="flex items-center gap-3">
+              <div class="relative">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white font-bold flex items-center justify-center text-sm shadow-md">
+                  JR
+                </div>
+                <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-slate-950"></span>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-white flex items-center gap-1.5">
+                  Jasur Rahimov <i class="fa-solid fa-circle-check text-blue-400 text-[10px]"></i>
+                </h4>
+                <p class="text-[11px] text-slate-400 truncate max-w-[160px]">DAF XF mashinamiz yo'lga chiqdi...</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="text-[10px] text-slate-500 font-mono">14:22</span>
+              <span class="block w-4 h-4 rounded-full bg-blue-600 text-white text-[9px] font-bold text-center ml-auto mt-1">1</span>
+            </div>
+          </div>
+
+          <!-- Contact 2: Samsung Electronics Logistics -->
+          <div onclick="selectContact('Samsung Logistics', 'Shipper Factory')" class="p-4 cursor-pointer flex items-center justify-between hover:bg-slate-800/40 transition-all">
+            <div class="flex items-center gap-3">
+              <div class="relative">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-600 text-white font-bold flex items-center justify-center text-sm shadow-md">
+                  SL
+                </div>
+                <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-slate-950"></span>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-white">Samsung Logistics</h4>
+                <p class="text-[11px] text-slate-400 truncate max-w-[160px]">Escrow to'lovi muzlatildi. Hujjat tayyor.</p>
+              </div>
+            </div>
+            <span class="text-[10px] text-slate-500 font-mono">12:45</span>
+          </div>
+
+          <!-- Contact 3: Alisher Qodirov -->
+          <div onclick="selectContact('Alisher Qodirov', 'Volvo FH16 Driver')" class="p-4 cursor-pointer flex items-center justify-between hover:bg-slate-800/40 transition-all">
+            <div class="flex items-center gap-3">
+              <div class="relative">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-violet-600 to-purple-600 text-white font-bold flex items-center justify-center text-sm shadow-md">
+                  AQ
+                </div>
+                <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-slate-600 border-2 border-slate-950"></span>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-white">Alisher Qodirov</h4>
+                <p class="text-[11px] text-slate-400 truncate max-w-[160px]">🎙️ Ovozli xabar (0:18)</p>
+              </div>
+            </div>
+            <span class="text-[10px] text-slate-500 font-mono">Kecha</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: ACTIVE CHAT THREAD & CONTROLS (8 Cols) -->
+      <div class="lg:col-span-8 glass-card rounded-3xl border border-slate-800 flex flex-col overflow-hidden relative">
+        
+        <!-- Active Chat Header Bar -->
+        <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/60 backdrop-blur-md">
+          <div class="flex items-center gap-3">
+            <div class="relative">
+              <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white font-bold flex items-center justify-center text-sm shadow-md">
+                JR
+              </div>
+              <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-slate-950"></span>
+            </div>
+            <div>
+              <h3 id="active-chat-name" class="text-sm font-bold text-white flex items-center gap-2">
+                Jasur Rahimov <span class="px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 text-[10px]">DAF XF 530</span>
+              </h3>
+              <p class="text-[11px] text-slate-400 flex items-center gap-2">
+                <span class="text-emerald-400 font-semibold">Online</span> • Active 2m ago
+              </p>
+            </div>
+          </div>
+
+          <!-- Linked Freight Order Context Pill & Actions -->
+          <div class="flex items-center gap-3">
+            <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs">
+              <i class="fa-solid fa-box text-blue-400"></i>
+              <span class="text-slate-300 font-bold">Freight #LF-9842: Tashkent ➔ Samarkand</span>
+            </div>
+
+            <!-- Voice Call Phone Button -->
+            <button onclick="startVoiceCall()" class="w-9 h-9 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center shadow-lg shadow-emerald-600/20 transition-all" title="Ovozli Qo'ng'iroq Qilish (Voice Call)">
+              <i class="fa-solid fa-phone text-sm"></i>
+            </button>
+
+            <button onclick="alert('Video muloqot rejimi tayyorlanmoqda!')" class="w-9 h-9 rounded-xl glass-panel border border-slate-800 text-slate-300 hover:text-white flex items-center justify-center transition-all" title="Video Call">
+              <i class="fa-solid fa-video text-sm"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Chat Messages Thread Body -->
+        <div id="chat-messages-body" class="flex-1 p-6 overflow-y-auto space-y-4 bg-slate-950/40">
+          
+          <!-- Date Separator -->
+          <div class="text-center">
+            <span class="px-3 py-1 rounded-full bg-slate-900 text-slate-500 text-[10px] font-mono border border-slate-800">Bugun, 4 Avgust 2026</span>
+          </div>
+
+          <!-- Incoming Message (Shipper / Driver) -->
+          <div class="flex items-start gap-3 max-w-[80%]">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">JR</div>
+            <div class="p-3.5 rounded-2xl rounded-tl-none bg-slate-900 border border-slate-800 text-xs text-slate-200 space-y-1">
+              <p>Salom! Toshkent ➔ Samarqand yukini tayyorladik. Qachon yetib kelasiyisiz?</p>
+              <span class="text-[9px] text-slate-500 block text-right font-mono">14:20</span>
+            </div>
+          </div>
+
+          <!-- Outgoing Message (Me) -->
+          <div class="flex items-start justify-end gap-3 ml-auto max-w-[80%]">
+            <div class="p-3.5 rounded-2xl rounded-tr-none bg-blue-600 text-white text-xs space-y-1 shadow-md">
+              <p>Assalomu alaykum! DAF XF mashinamiz yo'lga chiqdi. 2 soatda yuklash joyidamiz.</p>
+              <div class="flex items-center justify-end gap-1 text-[9px] text-blue-200 font-mono">
+                <span>14:22</span>
+                <i class="fa-solid fa-check-double"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Incoming Voice Note Message Bubble -->
+          <div class="flex items-start gap-3 max-w-[80%]">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">JR</div>
+            <div class="p-3.5 rounded-2xl rounded-tl-none bg-slate-900 border border-slate-800 text-xs text-slate-200 space-y-2 w-64">
+              <div class="flex items-center gap-3">
+                <button onclick="toggleAudioPlay(this)" class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-play text-xs ml-0.5"></i>
+                </button>
+                <div class="flex-1 space-y-1">
+                  <!-- Waveform Simulation -->
+                  <div class="flex items-center gap-1 h-4">
+                    <span class="w-1 h-3 bg-blue-500 rounded-full animate-pulse"></span>
+                    <span class="w-1 h-4 bg-blue-400 rounded-full"></span>
+                    <span class="w-1 h-2 bg-blue-600 rounded-full"></span>
+                    <span class="w-1 h-5 bg-blue-500 rounded-full"></span>
+                    <span class="w-1 h-3 bg-blue-400 rounded-full"></span>
+                    <span class="w-1 h-4 bg-blue-500 rounded-full"></span>
+                    <span class="w-1 h-2 bg-slate-700 rounded-full"></span>
+                    <span class="w-1 h-3 bg-slate-700 rounded-full"></span>
+                  </div>
+                  <span class="text-[10px] text-slate-400 font-mono block">🎙️ Ovozli xabar (0:18)</span>
+                </div>
+              </div>
+              <span class="text-[9px] text-slate-500 block text-right font-mono">14:23</span>
+            </div>
+          </div>
+
+          <!-- Outgoing Document Attachment Message Bubble -->
+          <div class="flex items-start justify-end gap-3 ml-auto max-w-[80%]">
+            <div class="p-3 rounded-2xl rounded-tr-none bg-slate-900 border border-slate-800 text-xs space-y-2">
+              <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-800/80 border border-slate-700">
+                <div class="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center text-sm font-bold">
+                  <i class="fa-solid fa-file-pdf"></i>
+                </div>
+                <div>
+                  <h5 class="text-xs font-bold text-white">e-POD_LogiFlow_9842.pdf</h5>
+                  <span class="text-[10px] text-slate-400">1.4 MB • Raqamli Imzolangan</span>
+                </div>
+                <button onclick="alert('PDF Hujjat yuklab olindi!')" class="ml-2 w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs">
+                  <i class="fa-solid fa-download"></i>
+                </button>
+              </div>
+              <span class="text-[9px] text-slate-500 block text-right font-mono">14:25</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Chat Bottom Input Bar -->
+        <div class="p-3 border-t border-slate-800 bg-slate-900/80 backdrop-blur-md">
+          <div class="flex items-center gap-2">
+            
+            <button onclick="alert('Fayl biriktirish oynasi ochildi!')" class="w-9 h-9 rounded-xl glass-panel border border-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition-all" title="Fayl Biriktirish">
+              <i class="fa-solid fa-paperclip text-sm"></i>
+            </button>
+
+            <button onclick="alert('Fotosurat olish oynasi!')" class="w-9 h-9 rounded-xl glass-panel border border-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition-all" title="Foto Yuklash">
+              <i class="fa-solid fa-camera text-sm"></i>
+            </button>
+
+            <!-- Text Message Input -->
+            <input id="chat-input-text" type="text" data-i18n-placeholder="chatTypeMessage" placeholder="Xabar yozing..." class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500 transition-colors">
+
+            <!-- Microphone Voice Note Recorder Button -->
+            <button id="btn-voice-record" onclick="toggleVoiceRecorder()" class="w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-all" title="Ovozli Xabar Yozish">
+              <i class="fa-solid fa-microphone text-sm"></i>
+            </button>
+
+            <!-- Send Button -->
+            <button onclick="sendMessage()" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center gap-2 shadow-lg shadow-blue-600/20 transition-all">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span class="hidden sm:inline" data-i18n="chatSend">Yuborish</span>
+            </button>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- WEBRTC VOICE CALL OVERLAY MODAL -->
+  <div id="voiceCallModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xl flex items-center justify-center p-4">
+    <div class="glass-card max-w-sm w-full p-8 rounded-3xl border border-slate-800 text-center space-y-6 shadow-2xl relative overflow-hidden">
+      
+      <!-- Ripple Animated Pulse Background -->
+      <div class="relative flex justify-center items-center py-4">
+        <div class="absolute w-32 h-32 rounded-full bg-emerald-500/20 animate-ping"></div>
+        <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-blue-600 to-emerald-500 text-white font-black text-3xl flex items-center justify-center shadow-xl z-10 relative">
+          JR
+        </div>
+      </div>
+
+      <div>
+        <h3 id="call-contact-name" class="text-xl font-black text-white">Jasur Rahimov</h3>
+        <p id="call-status-text" class="text-xs text-emerald-400 font-bold mt-1" data-i18n="chatCalling">Qo'ng'iroq qilinmoqda...</p>
+        <span id="call-timer" class="text-xs font-mono text-slate-400 block mt-1">00:14</span>
+      </div>
+
+      <!-- Call Action Buttons -->
+      <div class="flex items-center justify-center gap-4 pt-4 border-t border-slate-800">
+        <button onclick="toggleMuteCall(this)" class="w-12 h-12 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-lg transition-all" title="Mikrofonni O'chirish">
+          <i class="fa-solid fa-microphone-slash"></i>
+        </button>
+
+        <button onclick="endVoiceCall()" class="w-14 h-14 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white flex items-center justify-center text-xl shadow-lg shadow-rose-600/30 transition-all" title="Qo'ng'iroqni Yakunlash">
+          <i class="fa-solid fa-phone-slash"></i>
+        </button>
+
+        <button onclick="toggleSpeaker(this)" class="w-12 h-12 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-lg transition-all" title="Karnay">
+          <i class="fa-solid fa-volume-high"></i>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SCRIPTS & INTERACTION LOGIC -->
+  <script src="../assets/js/translations.js?v=1.0.7"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/shortcuts.js"></script>
+
+  <script>
+    let isRecording = false;
+
+    function selectContact(name, role) {
+      const activeName = document.getElementById("active-chat-name");
+      if (activeName) {
+        activeName.innerHTML = `${name} <span class="px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 text-[10px]">${role}</span>`;
+      }
+    }
+
+    function sendMessage() {
+      const input = document.getElementById("chat-input-text");
+      const text = input ? input.value.trim() : "";
+      if (!text) return;
+
+      const body = document.getElementById("chat-messages-body");
+      if (body) {
+        const msg = document.createElement("div");
+        msg.className = "flex items-start justify-end gap-3 ml-auto max-w-[80%]";
+        msg.innerHTML = `
+          <div class="p-3.5 rounded-2xl rounded-tr-none bg-blue-600 text-white text-xs space-y-1 shadow-md">
+            <p>${text}</p>
+            <div class="flex items-center justify-end gap-1 text-[9px] text-blue-200 font-mono">
+              <span>${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
+              <i class="fa-solid fa-check"></i>
+            </div>
+          </div>
+        `;
+        body.appendChild(msg);
+        body.scrollTop = body.scrollHeight;
+      }
+      input.value = "";
+    }
+
+    function toggleVoiceRecorder() {
+      const btn = document.getElementById("btn-voice-record");
+      if (!isRecording) {
+        isRecording = true;
+        btn.className = "w-9 h-9 rounded-xl bg-rose-600 text-white flex items-center justify-center animate-pulse";
+        alert("[Ovozli Xabar] Ovoz yozib olinmoqda... Yakunlash uchun tugmani qayta bosing.");
+      } else {
+        isRecording = false;
+        btn.className = "w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:text-white flex items-center justify-center";
+        
+        // Append voice note bubble
+        const body = document.getElementById("chat-messages-body");
+        if (body) {
+          const voiceMsg = document.createElement("div");
+          voiceMsg.className = "flex items-start justify-end gap-3 ml-auto max-w-[80%]";
+          voiceMsg.innerHTML = `
+            <div class="p-3.5 rounded-2xl rounded-tr-none bg-blue-600 text-white text-xs space-y-2 w-64 shadow-md">
+              <div class="flex items-center gap-3">
+                <button class="w-8 h-8 rounded-full bg-white text-blue-600 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-play text-xs ml-0.5"></i>
+                </button>
+                <div class="flex-1 space-y-1">
+                  <div class="flex items-center gap-1 h-4">
+                    <span class="w-1 h-3 bg-white rounded-full"></span>
+                    <span class="w-1 h-5 bg-white rounded-full"></span>
+                    <span class="w-1 h-2 bg-white rounded-full"></span>
+                    <span class="w-1 h-4 bg-white rounded-full"></span>
+                  </div>
+                  <span class="text-[10px] text-blue-100 font-mono block">🎙️ Ovozli xabar (0:08)</span>
+                </div>
+              </div>
+              <span class="text-[9px] text-blue-200 block text-right font-mono">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
+            </div>
+          `;
+          body.appendChild(voiceMsg);
+          body.scrollTop = body.scrollHeight;
+        }
+      }
+    }
+
+    function toggleAudioPlay(btn) {
+      const icon = btn.querySelector("i");
+      if (icon.classList.contains("fa-play")) {
+        icon.classList.remove("fa-play");
+        icon.classList.add("fa-pause");
+      } else {
+        icon.classList.remove("fa-pause");
+        icon.classList.add("fa-play");
+      }
+    }
+
+    // Voice Call Overlay Functions
+    function startVoiceCall() {
+      const modal = document.getElementById("voiceCallModal");
+      if (modal) modal.classList.remove("hidden");
+    }
+
+    function endVoiceCall() {
+      const modal = document.getElementById("voiceCallModal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function toggleMuteCall(btn) {
+      btn.classList.toggle("bg-rose-600");
+      btn.classList.toggle("text-white");
+    }
+
+    function toggleSpeaker(btn) {
+      btn.classList.toggle("bg-blue-600");
+      btn.classList.toggle("text-white");
+    }
+  </script>
+</body>
+</html>

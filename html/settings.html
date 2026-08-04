@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google" content="notranslate">
+  <title>Sozlamalar Markazi — LogiFlow Enterprise Logistics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans selection:bg-blue-600 selection:text-white">
+
+  <!-- GLASSNAV HEADER -->
+  <header class="glass-nav sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="../index.html" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white shadow-lg shadow-blue-600/30 group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-truck-fast text-lg"></i>
+          </div>
+          <span class="text-xl font-black tracking-tight text-white">Logi<span class="text-blue-500">Flow</span></span>
+        </a>
+        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-blue-500/10 text-blue-400 border border-blue-500/20 uppercase tracking-wider">Settings Hub</span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button onclick="shortcuts.openGlobalSearchModal()" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-400 hover:text-white hover:border-slate-700 transition-all">
+          <i class="fa-solid fa-magnifying-glass text-blue-400"></i>
+          <span>Qidirish...</span>
+          <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-[10px] font-mono text-slate-300">Ctrl+K</kbd>
+        </button>
+
+        <button onclick="if(typeof themeEngine !== 'undefined') themeEngine.toggleTheme()" class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white transition-colors" title="Mavzu">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <a href="../index.html" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 transition-colors flex items-center gap-1.5">
+          <i class="fa-solid fa-arrow-left"></i> Bosh sahifa
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN SETTINGS CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="mb-8">
+      <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight" data-i18n="settingsTitle">Sozlamalar Markazi (Settings Center)</h1>
+      <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="settingsSubtitle">Platformadagi shaxsiy profilingiz, bildirishnomalar, mavzu va xavfsizlik parametrlarini boshqaring.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+      <!-- SIDEBAR NAVIGATION TABS -->
+      <div class="lg:col-span-1 space-y-1">
+        <div class="glass-panel p-2 rounded-2xl border border-slate-800 space-y-1">
+          <button onclick="switchSettingsTab('general')" id="tab-btn-general" class="settings-tab-btn active w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold text-white bg-blue-600 shadow-lg shadow-blue-600/20 transition-all" data-i18n="settingsTabGeneral">
+            <i class="fa-solid fa-sliders text-sm"></i> General (Umumiy)
+          </button>
+          <button onclick="switchSettingsTab('profile')" id="tab-btn-profile" class="settings-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all" data-i18n="settingsTabProfile">
+            <i class="fa-solid fa-user text-sm"></i> Profile (Profil)
+          </button>
+          <button onclick="switchSettingsTab('appearance')" id="tab-btn-appearance" class="settings-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all" data-i18n="settingsTabAppearance">
+            <i class="fa-solid fa-palette text-sm"></i> Appearance (Tashqi ko'rinish)
+          </button>
+          <button onclick="switchSettingsTab('language')" id="tab-btn-language" class="settings-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all" data-i18n="settingsTabLanguage">
+            <i class="fa-solid fa-globe text-sm"></i> Language (Til va Mintaqa)
+          </button>
+          <button onclick="switchSettingsTab('notifications')" id="tab-btn-notifications" class="settings-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all" data-i18n="settingsTabNotifications">
+            <i class="fa-solid fa-bell text-sm"></i> Notifications (Bildirishnomalar)
+          </button>
+          <button onclick="switchSettingsTab('security')" id="tab-btn-security" class="settings-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all" data-i18n="settingsTabSecurity">
+            <i class="fa-solid fa-shield-halved text-sm"></i> Security (Xavfsizlik & Parol)
+          </button>
+          <button onclick="switchSettingsTab('company')" id="tab-btn-company" class="settings-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all" data-i18n="settingsTabCompany">
+            <i class="fa-solid fa-building text-sm"></i> Company & Fleet Logo
+          </button>
+          <button onclick="switchSettingsTab('privacy')" id="tab-btn-privacy" class="settings-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all" data-i18n="settingsTabPrivacy">
+            <i class="fa-solid fa-lock text-sm"></i> Privacy & Data
+          </button>
+          <button onclick="switchSettingsTab('sessions')" id="tab-btn-sessions" class="settings-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all" data-i18n="settingsTabSessions">
+            <i class="fa-solid fa-laptop text-sm"></i> Devices & Active Sessions
+          </button>
+          <button onclick="switchSettingsTab('account')" id="tab-btn-account" class="settings-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold text-rose-400 hover:bg-rose-500/10 transition-all" data-i18n="settingsTabAccount">
+            <i class="fa-solid fa-trash-can text-sm"></i> Account Management
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB CONTENT AREA -->
+      <div class="lg:col-span-3">
+        <!-- GENERAL TAB -->
+        <div id="settings-tab-general" class="settings-content-panel space-y-6">
+          <div class="glass-card p-6 rounded-3xl border border-slate-800">
+            <h3 class="text-base font-bold text-white mb-4 flex items-center gap-2" data-i18n="settingsTimezone">
+              <i class="fa-solid fa-clock text-blue-400"></i> Vaqt mintaqasi va Formatlar
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-2" data-i18n="settingsTimezone">Timezone (Vaqt mintaqasi)</label>
+                <select id="setting-timezone" class="w-full glass-input px-4 py-2.5 rounded-xl text-xs text-white bg-slate-900 border border-slate-800 focus:ring-2 focus:ring-blue-500">
+                  <option value="Asia/Tashkent" selected>Asia/Tashkent (GMT+5)</option>
+                  <option value="UTC">UTC (Coordinated Universal Time)</option>
+                  <option value="Europe/London">Europe/London (GMT+0)</option>
+                  <option value="America/New_York">America/New_York (EST)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-2">Valyuta (Default Currency)</label>
+                <select id="setting-currency" class="w-full glass-input px-4 py-2.5 rounded-xl text-xs text-white bg-slate-900 border border-slate-800 focus:ring-2 focus:ring-blue-500">
+                  <option value="USD" selected>USD ($) — AQSH Dollari</option>
+                  <option value="UZS">UZS (so'm) — O'zbekistoni So'mi</option>
+                  <option value="EUR">EUR (€) — Yevro</option>
+                  <option value="RUB">RUB (₽) — Rossiya Rubli</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROFILE TAB -->
+        <div id="settings-tab-profile" class="settings-content-panel hidden space-y-6">
+          <div class="glass-card p-6 rounded-3xl border border-slate-800">
+            <h3 class="text-base font-bold text-white mb-4">Profil Avatari va Ma'lumotlar</h3>
+            <div class="flex items-center gap-6 mb-6">
+              <div class="w-20 h-20 rounded-2xl bg-blue-600/20 border-2 border-blue-500 flex items-center justify-center text-blue-400 text-3xl font-extrabold relative">
+                <i class="fa-solid fa-user"></i>
+              </div>
+              <div>
+                <button onclick="alert('Avatar rasmini yuklash oynasi')" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-all">
+                  Yangi Rasm Yuklash
+                </button>
+                <p class="text-[10px] text-slate-400 mt-2">PNG, JPG 2MB gacha qabul qilinadi.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-2">Ism va Familiya</label>
+                <input type="text" value="Alisher Navoiy" class="w-full glass-input px-4 py-2.5 rounded-xl text-xs text-white bg-slate-900 border border-slate-800">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-2">Telefon raqami</label>
+                <input type="text" value="+998 90 123 45 67" class="w-full glass-input px-4 py-2.5 rounded-xl text-xs text-white bg-slate-900 border border-slate-800">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- APPEARANCE TAB -->
+        <div id="settings-tab-appearance" class="settings-content-panel hidden space-y-6">
+          <div class="glass-card p-6 rounded-3xl border border-slate-800">
+            <h3 class="text-base font-bold text-white mb-4">Tashqi Ko'rinish & Interfeys</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div onclick="if(typeof themeEngine !== 'undefined') themeEngine.setTheme('dark')" class="p-4 rounded-2xl bg-slate-900 border-2 border-blue-500 cursor-pointer text-center">
+                <i class="fa-solid fa-moon text-2xl text-blue-400 mb-2"></i>
+                <span class="block text-xs font-bold text-white">Dark Mode (Tungi)</span>
+              </div>
+              <div onclick="if(typeof themeEngine !== 'undefined') themeEngine.setTheme('light')" class="p-4 rounded-2xl bg-slate-800/40 border border-slate-700 cursor-pointer text-center hover:border-slate-500">
+                <i class="fa-solid fa-sun text-2xl text-amber-400 mb-2"></i>
+                <span class="block text-xs font-bold text-white">Light Mode (Kungi)</span>
+              </div>
+              <div onclick="alert('Tizim rejimi tanlandi')" class="p-4 rounded-2xl bg-slate-800/40 border border-slate-700 cursor-pointer text-center hover:border-slate-500">
+                <i class="fa-solid fa-desktop text-2xl text-violet-400 mb-2"></i>
+                <span class="block text-xs font-bold text-white">System Default</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LANGUAGE TAB -->
+        <div id="settings-tab-language" class="settings-content-panel hidden space-y-6">
+          <div class="glass-card p-6 rounded-3xl border border-slate-800">
+            <h3 class="text-base font-bold text-white mb-4">Tizim Tili (System Language)</h3>
+            <div class="space-y-3">
+              <label class="flex items-center justify-between p-4 rounded-2xl bg-slate-900 border border-slate-800 cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <span class="text-xl">🇺🇿</span>
+                  <span class="text-xs font-bold text-white">O'zbek tili (UZ)</span>
+                </div>
+                <input type="radio" name="lang" checked onclick="if(typeof translations !== 'undefined') translations.setLanguage('uz')" class="text-blue-600 focus:ring-blue-500">
+              </label>
+              <label class="flex items-center justify-between p-4 rounded-2xl bg-slate-900 border border-slate-800 cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <span class="text-xl">🇬🇧</span>
+                  <span class="text-xs font-bold text-white">English (EN)</span>
+                </div>
+                <input type="radio" name="lang" onclick="if(typeof translations !== 'undefined') translations.setLanguage('en')" class="text-blue-600 focus:ring-blue-500">
+              </label>
+              <label class="flex items-center justify-between p-4 rounded-2xl bg-slate-900 border border-slate-800 cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <span class="text-xl">🇷🇺</span>
+                  <span class="text-xs font-bold text-white">Русский язык (RU)</span>
+                </div>
+                <input type="radio" name="lang" onclick="if(typeof translations !== 'undefined') translations.setLanguage('ru')" class="text-blue-600 focus:ring-blue-500">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- NOTIFICATIONS TAB -->
+        <div id="settings-tab-notifications" class="settings-content-panel hidden space-y-6">
+          <div class="glass-card p-6 rounded-3xl border border-slate-800">
+            <h3 class="text-base font-bold text-white mb-4">Bildirishnoma Kanallari</h3>
+            <div class="space-y-4">
+              <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-800">
+                <div>
+                  <span class="text-xs font-bold text-white block">Email Xabarnomalari</span>
+                  <span class="text-[10px] text-slate-400">Yangi tenderlar va to'lov hisobotlari emailga yuborilsin</span>
+                </div>
+                <input type="checkbox" checked class="w-4 h-4 rounded text-blue-600 bg-slate-800 border-slate-700">
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-800">
+                <div>
+                  <span class="text-xs font-bold text-white block">SMS Ogohlantirishlar</span>
+                  <span class="text-[10px] text-slate-400">Yuk statusi o'zgarganda SMS yuborilsin</span>
+                </div>
+                <input type="checkbox" checked class="w-4 h-4 rounded text-blue-600 bg-slate-800 border-slate-700">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECURITY TAB -->
+        <div id="settings-tab-security" class="settings-content-panel hidden space-y-6">
+          <div class="glass-card p-6 rounded-3xl border border-slate-800">
+            <h3 class="text-base font-bold text-white mb-4">Parolni O'zgartirish</h3>
+            <div class="space-y-4 max-w-md">
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">Joriy Parol</label>
+                <input type="password" class="w-full glass-input px-4 py-2 rounded-xl text-xs text-white bg-slate-900 border border-slate-800">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1">Yangi Parol</label>
+                <input type="password" class="w-full glass-input px-4 py-2 rounded-xl text-xs text-white bg-slate-900 border border-slate-800">
+              </div>
+              <button onclick="alert('Parol yangilandi!')" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-lg shadow-blue-600/20">
+                Parolni Yangilash
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- COMPANY & FLEET TAB -->
+        <div id="settings-tab-company" class="settings-content-panel hidden space-y-6">
+          <div class="glass-card p-6 rounded-3xl border border-slate-800">
+            <h3 class="text-base font-bold text-white mb-4">Kompaniya va Transport Logotipi</h3>
+            <div class="p-6 rounded-2xl bg-slate-900 border-2 border-dashed border-slate-800 text-center cursor-pointer hover:border-blue-500 transition-colors">
+              <i class="fa-solid fa-cloud-arrow-up text-3xl text-blue-400 mb-2"></i>
+              <span class="block text-xs font-bold text-white">Kompaniya Logotipini Shu Yerga Tashlang</span>
+              <span class="text-[10px] text-slate-400">SVG, PNG 5MB gacha</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRIVACY TAB -->
+        <div id="settings-tab-privacy" class="settings-content-panel hidden space-y-6">
+          <div class="glass-card p-6 rounded-3xl border border-slate-800">
+            <h3 class="text-base font-bold text-white mb-4">Maxfiylik Sozlamalari</h3>
+            <p class="text-xs text-slate-400 mb-4">Profilingizni boshqa foydalanuvchilarga ko'rsatish darajasi.</p>
+            <div class="space-y-3">
+              <label class="flex items-center gap-3">
+                <input type="checkbox" checked class="rounded text-blue-600">
+                <span class="text-xs font-semibold text-white">Profilimni barcha tasdiqlangan tashuvchilarga ko'rsatish</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- SESSIONS TAB -->
+        <div id="settings-tab-sessions" class="settings-content-panel hidden space-y-6">
+          <div class="glass-card p-6 rounded-3xl border border-slate-800">
+            <h3 class="text-base font-bold text-white mb-4">Faol Qurilmalar (Active Sessions)</h3>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-900 border border-slate-800">
+                <div class="flex items-center gap-3">
+                  <i class="fa-solid fa-laptop text-blue-400 text-lg"></i>
+                  <div>
+                    <span class="text-xs font-bold text-white block">Windows 11 — Chrome Browser (Ushbu qurilma)</span>
+                    <span class="text-[10px] text-slate-400">Toshkent, O'zbekiston • Faol</span>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-400">Joriy</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACCOUNT MANAGEMENT TAB -->
+        <div id="settings-tab-account" class="settings-content-panel hidden space-y-6">
+          <div class="glass-card p-6 rounded-3xl border border-rose-500/30 bg-rose-500/5">
+            <h3 class="text-base font-bold text-rose-400 mb-2">Akkauntni O'chirish (Danger Zone)</h3>
+            <p class="text-xs text-slate-400 mb-4">Akkauntingiz va unga bog'liq barcha yuk va to'lov ma'lumotlari qayta tiklanmas darajada o'chiriladi.</p>
+            <button onclick="if(confirm('Haqiqatan ham akkauntingizni o\'chirmoqchimisiz?')) alert('Akkaunt o\'chirildi.')" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow-lg shadow-rose-600/20">
+              Akkauntni Butunlay O'chirish
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/translations.js"></script>
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/shortcuts.js"></script>
+  <script>
+    function switchSettingsTab(tabId) {
+      document.querySelectorAll(".settings-content-panel").forEach(p => p.classList.add("hidden"));
+      document.querySelectorAll(".settings-tab-btn").forEach(b => {
+        b.classList.remove("active", "bg-blue-600", "text-white", "shadow-lg");
+        b.classList.add("text-slate-400");
+      });
+
+      const activeContent = document.getElementById(`settings-tab-${tabId}`);
+      if (activeContent) activeContent.classList.remove("hidden");
+
+      const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+      if (activeBtn) {
+        activeBtn.classList.add("active", "bg-blue-600", "text-white", "shadow-lg");
+        activeBtn.classList.remove("text-slate-400");
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google" content="notranslate">
+  <title>Tizim Holati — LogiFlow System Operations & Status</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans">
+
+  <!-- HEADER -->
+  <header class="glass-nav sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-2xl bg-teal-600 flex items-center justify-center text-white font-black shadow-lg shadow-teal-600/30">
+          <i class="fa-solid fa-signal"></i>
+        </div>
+        <span class="text-xl font-black text-white">Logi<span class="text-blue-500">Flow</span></span>
+        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-teal-500/10 text-teal-400 border border-teal-500/20 uppercase tracking-wider ml-2">System Status</span>
+      </a>
+
+      <a href="../index.html" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 transition-colors">
+        Bosh sahifa
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN STATUS CONTAINER -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    
+    <!-- STATUS HERO BANNER -->
+    <div class="glass-card p-6 sm:p-8 rounded-3xl border border-emerald-500/30 bg-emerald-500/5 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-4 text-center sm:text-left">
+        <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl font-extrabold animate-pulse">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-black text-white" data-i18n="statusTitle">Barcha Servislar Barqaror Ishlamoqda</h1>
+          <p class="text-xs text-slate-400 mt-0.5" data-i18n="statusSubtitle">LogiFlow platformasining barcha mikroservislari 100% faol rejimda.</p>
+        </div>
+      </div>
+      <div class="text-right border-t sm:border-t-0 sm:border-l border-slate-800 pt-4 sm:pt-0 sm:pl-6">
+        <span class="text-2xl font-black text-emerald-400 block">99.98%</span>
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400" data-i18n="statusUptimeLabel">Joriy Oy Uptime Ko'rsatkichi</span>
+      </div>
+    </div>
+
+    <!-- SERVICES STATUS LIST -->
+    <div class="space-y-4">
+      <h2 class="text-sm font-extrabold text-white uppercase tracking-wider" data-i18n="statusServicesListTitle">Tizim Servislari Holati (System Services)</h2>
+      <div class="grid grid-cols-1 gap-3">
+        
+        <!-- SERVICE 1 -->
+        <div class="glass-card p-4 rounded-2xl border border-slate-800 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-3 h-3 rounded-full bg-emerald-400 shadow-lg shadow-emerald-500/50"></span>
+            <span class="text-xs font-bold text-white">REST LocalStorage API Gateway</span>
+          </div>
+          <div class="flex items-center gap-4 text-xs">
+            <span class="text-slate-400 font-mono">12ms</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-400">Operational</span>
+          </div>
+        </div>
+
+        <!-- SERVICE 2 -->
+        <div class="glass-card p-4 rounded-2xl border border-slate-800 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-3 h-3 rounded-full bg-emerald-400 shadow-lg shadow-emerald-500/50"></span>
+            <span class="text-xs font-bold text-white">Leaflet Live GPS Simulation & Routing</span>
+          </div>
+          <div class="flex items-center gap-4 text-xs">
+            <span class="text-slate-400 font-mono">18ms</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-400">Operational</span>
+          </div>
+        </div>
+
+        <!-- SERVICE 3 -->
+        <div class="glass-card p-4 rounded-2xl border border-slate-800 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-3 h-3 rounded-full bg-emerald-400 shadow-lg shadow-emerald-500/50"></span>
+            <span class="text-xs font-bold text-white">Escrow Smart Payment & Wallet Gateway</span>
+          </div>
+          <div class="flex items-center gap-4 text-xs">
+            <span class="text-slate-400 font-mono">24ms</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-400">Operational</span>
+          </div>
+        </div>
+
+        <!-- SERVICE 4 -->
+        <div class="glass-card p-4 rounded-2xl border border-slate-800 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-3 h-3 rounded-full bg-emerald-400 shadow-lg shadow-emerald-500/50"></span>
+            <span class="text-xs font-bold text-white">PWA Service Worker & Offline Cache</span>
+          </div>
+          <div class="flex items-center gap-4 text-xs">
+            <span class="text-slate-400 font-mono">4ms</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-400">Operational</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- INCIDENT HISTORY -->
+    <div class="glass-card p-6 rounded-3xl border border-slate-800 space-y-4">
+      <h3 class="text-sm font-extrabold text-white uppercase tracking-wider">So'nggi Voqealar va Profilaktikalar (Incident History)</h3>
+      <div class="space-y-3 text-xs">
+        <div class="pb-3 border-b border-slate-800">
+          <span class="text-slate-400 block font-mono mb-1">01.08.2026 — Rejali Profilaktika Ishlari</span>
+          <p class="text-white font-semibold">Tizim bazasi va Leaflet GPS marshrutlash tugunlari yangilandi. Hech qanday uzilish kuzatilmadi.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/shortcuts.js"></script>
+</body>
+</html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title data-i18n="roleCarrier">Carrier Hub | LogiFlow Platform</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link rel="stylesheet" href="../assets/css/main.css"/>
+</head>
+<body class="bg-slate-50 dark:bg-[#050816] text-slate-900 dark:text-slate-100 min-h-screen flex">
+
+  <aside id="dashboard-sidebar" class="w-64 glass-panel border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between fixed lg:static inset-y-0 left-0 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+    <div>
+      <div class="p-6 flex items-center justify-between border-b border-slate-200 dark:border-slate-800/60">
+        <a href="../index.html" class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-bold">
+            <i class="fa-solid fa-truck-moving"></i>
+          </div>
+          <div>
+            <span class="text-base font-extrabold text-slate-900 dark:text-white block leading-none" data-i18n="brandName">LogiFlow</span>
+            <span class="text-[10px] font-bold text-emerald-500 uppercase tracking-wider">Carrier Hub</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="p-4 space-y-1 text-xs">
+        <a href="#" onclick="dashboard.switchView('overview')" data-view="overview" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all">
+          <i class="fa-solid fa-chart-pie text-sm"></i>
+          <span data-i18n="dashOverview">Overview</span>
+        </a>
+
+        <a href="#" onclick="dashboard.switchView('matching')" data-view="matching" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all">
+          <i class="fa-solid fa-bullseye text-sm text-emerald-400"></i>
+          <span data-i18n="dashMatching">Smart Matched Freight</span>
+        </a>
+
+        <a href="#" onclick="dashboard.switchView('create-request')" data-view="create-request" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all">
+          <i class="fa-solid fa-plus-circle text-sm text-blue-500"></i>
+          <span data-i18n="createRequestTitle">Create Request</span>
+        </a>
+
+        <a href="#" onclick="dashboard.switchView('saved')" data-view="saved" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all">
+          <i class="fa-solid fa-heart text-sm text-rose-500"></i>
+          <span data-i18n="dashSaved">Saved Freight</span>
+        </a>
+
+        <a href="#" onclick="dashboard.switchView('messages')" data-view="messages" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all">
+          <i class="fa-regular fa-comments text-sm"></i>
+          <span data-i18n="dashMessages">Messages</span>
+        </a>
+
+        <a href="#" onclick="dashboard.switchView('escrow'); dashboard.renderEscrowDashboard('carrier-escrow-container');" data-view="escrow" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all">
+          <i class="fa-solid fa-shield-halved text-sm text-emerald-400"></i>
+          <span data-i18n="dashEscrow">Escrow Payments</span>
+        </a>
+
+        <a href="#" onclick="dashboard.switchView('fuel-calc')" data-view="fuel-calc" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all">
+          <i class="fa-solid fa-gas-pump text-sm text-amber-400"></i>
+          <span data-i18n="dashFuelCalc">Fuel Calculator</span>
+        </a>
+
+        <a href="#" onclick="dashboard.switchView('documents')" data-view="documents" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all">
+          <i class="fa-solid fa-folder-closed text-sm text-blue-400"></i>
+          <span data-i18n="dashDocuments">Document Center</span>
+        </a>
+
+        <a href="#" onclick="dashboard.switchView('contracts')" data-view="contracts" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all">
+          <i class="fa-solid fa-file-contract text-sm text-purple-400"></i>
+          <span data-i18n="dashContracts">Digital Contracts</span>
+        </a>
+
+        <a href="#" onclick="dashboard.switchView('driver-score')" data-view="driver-score" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all">
+          <i class="fa-solid fa-ranking-star text-sm text-cyan-400"></i>
+          <span>Driver Score</span>
+        </a>
+
+        <a href="#" onclick="dashboard.switchView('profile')" data-view="profile" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all">
+          <i class="fa-regular fa-user text-sm"></i>
+          <span data-i18n="dashProfile">Profile</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Driver Status Toggle Bar -->
+    <div class="p-4 border-t border-slate-200 dark:border-slate-800/60 space-y-3">
+      <div>
+        <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Driver Availability</label>
+        <select id="driver-status-select" onchange="carrierService.setDriverStatus(this.value); dashboard.showToast('Driver status updated to ' + this.value, 'info');" class="w-full glass-input px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-emerald-400 border-emerald-500/40">
+          <option value="Available" selected>🟢 Available / Ready</option>
+          <option value="Busy">🟡 Busy</option>
+          <option value="Driving">🔵 Driving</option>
+          <option value="Offline">🔴 Offline</option>
+        </select>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center text-xs">
+            <span>TA</span>
+          </div>
+          <div>
+            <span class="text-xs font-bold block text-slate-900 dark:text-white">Timur Alimov</span>
+            <span class="text-[10px] text-slate-500">Silk Road Express</span>
+          </div>
+        </div>
+
+        <button onclick="authService.logout()" class="text-slate-400 hover:text-rose-500 text-base" title="Logout">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="glass-nav px-6 py-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
+      <div class="flex items-center gap-4">
+        <button id="sidebar-toggle-btn" class="lg:hidden text-slate-400 hover:text-white text-xl">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <h1 class="text-lg font-extrabold text-slate-900 dark:text-white" data-i18n="roleCarrier">Carrier Dashboard</h1>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="flex items-center bg-slate-200 dark:bg-slate-800 rounded-xl px-2.5 py-1.5 text-xs">
+          <i class="fa-solid fa-globe mr-1.5 text-blue-500"></i>
+          <select class="lang-selector bg-transparent outline-none cursor-pointer">
+            <option value="uz">UZ</option>
+            <option value="en">EN</option>
+            <option value="ru">RU</option>
+          </select>
+        </div>
+
+        <button class="theme-toggle-btn w-9 h-9 rounded-xl glass-panel flex items-center justify-center">
+          <i class="fa-solid fa-sun text-amber-400"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="p-6 flex-1 overflow-y-auto space-y-6">
+
+      <!-- OVERVIEW -->
+      <section id="view-overview" class="dashboard-view space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="glass-card p-6 rounded-2xl">
+            <span class="text-xs text-slate-400 block mb-1">Active Fleet Vehicles</span>
+            <span class="text-2xl font-black text-slate-900 dark:text-white">8 Trucks</span>
+          </div>
+
+          <div class="glass-card p-6 rounded-2xl">
+            <span class="text-xs text-slate-400 block mb-1">Top Smart Matches</span>
+            <span class="text-2xl font-black text-emerald-400">98% Score</span>
+          </div>
+
+          <div class="glass-card p-6 rounded-2xl">
+            <span class="text-xs text-slate-400 block mb-1">Completed Deliveries</span>
+            <span class="text-2xl font-black text-slate-900 dark:text-white">142</span>
+          </div>
+
+          <div class="glass-card p-6 rounded-2xl">
+            <span class="text-xs text-slate-400 block mb-1">Earned Revenue</span>
+            <span class="text-2xl font-black text-slate-900 dark:text-white">$128,400</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SMART MATCHING -->
+      <section id="view-matching" class="dashboard-view space-y-6 hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white" data-i18n="matchingResultsTitle">Top Smart Matched Cargo for Your Fleet</h2>
+            <p class="text-xs text-slate-400">Weighted Scoring Algorithm (Truck 30%, Weight 20%, Price 15%, Location 25%)</p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <input type="text" id="carrier-search-input" class="glass-input px-4 py-2 rounded-xl text-xs" placeholder="Search city or truck..."/>
+          </div>
+        </div>
+
+        <div id="carrier-matched-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </section>
+
+      <!-- CREATE REQUEST -->
+      <section id="view-create-request" class="dashboard-view space-y-6 hidden">
+        <div class="glass-card p-8 rounded-3xl max-w-3xl mx-auto border border-slate-800">
+          <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mb-1" data-i18n="createRequestTitle">Create Transport Request</h2>
+
+          <form id="transport-request-form" class="space-y-4 pt-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="currentLocation">Current Location</label>
+                <input type="text" id="req-origin" class="w-full glass-input px-4 py-3 rounded-xl text-xs" value="Tashkent"/>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="targetDestination">Desired Destination</label>
+                <input type="text" id="req-dest" class="w-full glass-input px-4 py-3 rounded-xl text-xs" value="Samarkand"/>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="truckType">Truck Type</label>
+                <select id="req-truck-type" class="w-full glass-input px-4 py-3 rounded-xl text-xs bg-slate-900">
+                  <option value="Trailer" selected>Trailer</option>
+                  <option value="Refrigerated Truck">Refrigerated Truck</option>
+                  <option value="Container">Container</option>
+                  <option value="Lowbed">Lowbed</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="maxWeightCap">Max Weight (kg)</label>
+                <input type="number" id="req-max-weight" class="w-full glass-input px-4 py-3 rounded-xl text-xs" value="20000"/>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="vehicleNumber">Vehicle Number</label>
+                <input type="text" id="req-plate" class="w-full glass-input px-4 py-3 rounded-xl text-xs" value="01 A 777 AA"/>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full btn-primary py-3.5 rounded-xl text-xs font-bold mt-4" data-i18n="saveRequestBtn">
+              Save & Match Freight
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- SAVED FREIGHT -->
+      <section id="view-saved" class="dashboard-view space-y-6 hidden">
+        <h2 class="text-xl font-extrabold text-slate-900 dark:text-white" data-i18n="dashSaved">Saved Freight</h2>
+        <div id="carrier-saved-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </section>
+
+      <!-- MESSAGES -->
+      <section id="view-messages" class="dashboard-view space-y-6 hidden">
+        <div class="glass-card p-6 rounded-2xl">
+          <h3 class="text-lg font-bold text-white mb-2">Carrier Chat Box</h3>
+          <p class="text-xs text-slate-400">Direct message active shippers.</p>
+        </div>
+      </section>
+
+      <!-- ESCROW VIEW -->
+      <section id="view-escrow" class="dashboard-view space-y-6 hidden">
+        <div id="carrier-escrow-container"></div>
+      </section>
+
+      <!-- FUEL CALCULATOR VIEW -->
+      <section id="view-fuel-calc" class="dashboard-view space-y-6 hidden">
+        <div id="carrier-fuel-calc-container"></div>
+      </section>
+
+      <!-- DOCUMENTS VIEW -->
+      <section id="view-documents" class="dashboard-view space-y-6 hidden">
+        <div id="view-documents-container"></div>
+      </section>
+
+      <!-- CONTRACTS VIEW -->
+      <section id="view-contracts" class="dashboard-view space-y-6 hidden">
+        <div id="view-contracts-container"></div>
+      </section>
+
+      <!-- DRIVER SCORE VIEW -->
+      <section id="view-driver-score" class="dashboard-view space-y-6 hidden">
+        <div id="carrier-driver-score-container"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../assets/js/translations.js"></script>
+  <script src="../assets/js/theme.js"></script>
+
+  <!-- Service Layer -->
+  <script src="../assets/js/services/storage.js"></script>
+
+  <!-- Enterprise Upgrade Services -->
+  <script src="../assets/js/services/activityLogService.js"></script>
+  <script src="../assets/js/services/permissionService.js"></script>
+  <script src="../assets/js/services/analyticsService.js"></script>
+  <script src="../assets/js/services/fleetService.js"></script>
+  <script src="../assets/js/services/walletService.js"></script>
+  <script src="../assets/js/services/invoiceService.js"></script>
+  <script src="../assets/js/services/calendarService.js"></script>
+  <script src="../assets/js/services/companyService.js"></script>
+  <script src="../assets/js/services/driverService.js"></script>
+  <script src="../assets/js/services/routePlannerService.js"></script>
+  <script src="../assets/js/services/reportService.js"></script>
+  <script src="../assets/js/services/fileManagerService.js"></script>
+  <script src="../assets/js/services/searchService.js"></script>
+  <script src="../assets/js/services/widgetService.js"></script>
+  <script src="../assets/js/services/escrowService.js"></script>
+
+  <script src="../assets/js/services/documentService.js"></script>
+  <script src="../assets/js/services/disputeService.js"></script>
+  <script src="../assets/js/services/contractService.js"></script>
+  <script src="../assets/js/services/scoreService.js"></script>
+  <script src="../assets/js/services/deliveryProofService.js"></script>
+
+  <script src="../assets/js/services/authService.js"></script>
+  <script src="../assets/js/services/freightService.js"></script>
+  <script src="../assets/js/services/carrierService.js"></script>
+  <script src="../assets/js/services/matchingService.js"></script>
+  <script src="../assets/js/services/biddingService.js"></script>
+  <script src="../assets/js/services/chatService.js"></script>
+  <script src="../assets/js/services/notificationService.js"></script>
+  <script src="../assets/js/services/reviewService.js"></script>
+  <script src="../assets/js/services/trackingService.js"></script>
+  <script src="../assets/js/services/demoDataGenerator.js"></script>
+
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/widgets.js"></script>
+  <script src="../assets/js/mobile.js"></script>
+  <script src="../assets/js/shortcuts.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/map.js"></script>
+  <script src="../assets/js/freight.js"></script>
+  <script src="../assets/js/dashboard.js"></script>
+  <script>
+    let activeCarrierRequest = {
+      currentLocation: "Tashkent",
+      destination: "Samarkand",
+      truckType: "Trailer",
+      maxWeight: 20000
+    };
+
+    const renderMatchedFreights = () => {
+      const freights = freightService.getFreights();
+      const grid = document.getElementById("carrier-matched-grid");
+      if (!grid) return;
+
+      const scoredFreights = freights.map(f => {
+        const score = matchingService.calculateMatchScore(activeCarrierRequest, f);
+        return { freight: f, matchScore: score };
+      });
+
+      scoredFreights.sort((a, b) => b.matchScore - a.matchScore);
+
+      grid.innerHTML = scoredFreights.map(item => 
+        freightManager.createFreightCardHTML(item.freight, item.matchScore, true)
+      ).join('');
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      authService.requireAuth("Carrier");
+      dashboard.switchView('matching');
+      renderMatchedFreights();
+
+      document.getElementById("transport-request-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        activeCarrierRequest = {
+          currentLocation: document.getElementById("req-origin").value,
+          destination: document.getElementById("req-dest").value,
+          truckType: document.getElementById("req-truck-type").value,
+          maxWeight: Number(document.getElementById("req-max-weight").value)
+        };
+        renderMatchedFreights();
+        dashboard.showToast("Transport preferences updated! Weighted matching recalculated.", "success");
+        dashboard.switchView("matching");
+      });
+    });
+  </script>
+</body>
+</html>

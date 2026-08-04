@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title data-i18n="roleAdmin">Administrator Control Center | LogiFlow Platform</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link rel="stylesheet" href="../assets/css/main.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="../assets/js/translations.js?v=1.0.7"></script>
+  <script src="../assets/js/i18n.js?v=1.0.7"></script>
+</head>
+<body class="bg-slate-50 dark:bg-[#050816] text-slate-900 dark:text-slate-100 min-h-screen flex">
+
+  <aside id="dashboard-sidebar" class="w-64 glass-panel border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between fixed lg:static inset-y-0 left-0 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+    <div>
+      <div class="p-6 flex items-center justify-between border-b border-slate-200 dark:border-slate-800/60">
+        <a href="../index.html" class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-amber-600 flex items-center justify-center text-white font-bold">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <div>
+            <span class="text-base font-extrabold text-slate-900 dark:text-white block leading-none" data-i18n="brandName">LogiFlow</span>
+            <span class="text-[10px] font-bold text-amber-500 uppercase tracking-wider">Admin Center</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="p-4 space-y-1 text-xs">
+        <a href="#" onclick="dashboard.switchView('overview')" data-view="overview" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all">
+          <i class="fa-solid fa-chart-pie text-sm"></i>
+          <span data-i18n="dashOverview">Overview</span>
+        </a>
+
+        <a href="#" onclick="dashboard.switchView('freight-table')" data-view="freight-table" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all">
+          <i class="fa-solid fa-boxes-stacked text-sm text-blue-400"></i>
+          <span data-i18n="dashAllFreight">All Freight</span>
+        </a>
+
+        <a href="#" onclick="dashboard.switchView('users')" data-view="users" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all">
+          <i class="fa-solid fa-users text-sm text-emerald-400"></i>
+          <span data-i18n="dashUsers">User Management</span>
+        </a>
+
+        <a href="analytics.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800">
+          <i class="fa-solid fa-chart-line text-sm text-blue-400"></i>
+          <span data-i18n="dashAnalytics">Analitika va BI</span>
+        </a>
+
+        <a href="telematics.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800">
+          <i class="fa-solid fa-truck-microchip text-sm text-amber-400"></i>
+          <span data-i18n="dashTelematics">Telemetriya Nazorati</span>
+        </a>
+
+        <a href="chat.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800">
+          <i class="fa-solid fa-paper-plane text-sm text-indigo-400"></i>
+          <span data-i18n="dashDirectChat">Jonli Chat Messenger</span>
+        </a>
+
+        <a href="invoices.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800">
+          <i class="fa-solid fa-file-invoice-dollar text-sm text-emerald-400"></i>
+          <span data-i18n="dashInvoicesNav">Invoys va e-CMR Generatori</span>
+        </a>
+
+        <a href="#" onclick="dashboard.switchView('escrow'); dashboard.renderEscrowDashboard('admin-escrow-container');" data-view="escrow" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all">
+          <i class="fa-solid fa-shield-halved text-sm text-emerald-400"></i>
+          <span data-i18n="dashEscrow">Escrow Payments</span>
+        </a>
+
+        <a href="#" onclick="shortcuts.openNotificationCenterModal()" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all">
+          <i class="fa-solid fa-bell text-sm text-cyan-400"></i>
+          <span data-i18n="dashNotifications">Notifications</span>
+        </a>
+
+        <a href="disputes.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800">
+          <i class="fa-solid fa-gavel text-sm text-amber-400"></i>
+          <span data-i18n="dashDisputes">Dispute Center</span>
+        </a>
+
+        <a href="file-manager.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800">
+          <i class="fa-solid fa-folder-closed text-sm text-emerald-400"></i>
+          <span data-i18n="dashFileManager">Fayllar Boshqaruvi</span>
+        </a>
+
+        <a href="settings.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800">
+          <i class="fa-solid fa-sliders text-sm text-violet-400"></i>
+          <span data-i18n="dashSettings">Sozlamalar Markazi</span>
+        </a>
+
+        <a href="help.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800">
+          <i class="fa-solid fa-circle-question text-sm text-cyan-400"></i>
+          <span data-i18n="dashHelpCenter">Yordam Markazi</span>
+        </a>
+
+        <a href="status.html" class="sidebar-nav-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800">
+          <i class="fa-solid fa-server text-sm text-emerald-400"></i>
+          <span data-i18n="dashStatus">Tizim Holati</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Demo Data Seed Trigger Button -->
+    <div class="p-4 border-t border-slate-200 dark:border-slate-800/60 space-y-3">
+      <button onclick="demoDataGenerator.generateAll(); if(typeof dashboard!=='undefined')dashboard.showToast('Generated 1000+ realistic demo items!', 'success'); location.reload();" class="w-full btn-primary py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2">
+        <i class="fa-solid fa-database"></i> Seed 1000+ Demo Items
+      </button>
+
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center text-xs">
+            <span>SA</span>
+          </div>
+          <div>
+            <span class="text-xs font-bold block text-slate-900 dark:text-white">Super Admin</span>
+            <span class="text-[10px] text-slate-500">Platform HQ</span>
+          </div>
+        </div>
+
+        <button onclick="authService.logout()" class="text-slate-400 hover:text-rose-500 text-base" title="Logout">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="glass-nav px-6 py-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
+      <div class="flex items-center gap-4">
+        <button id="sidebar-toggle-btn" class="lg:hidden text-slate-400 hover:text-white text-xl">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <h1 class="text-lg font-extrabold text-slate-900 dark:text-white" data-i18n="roleAdmin">Platform Control Center</h1>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button onclick="shortcuts.openGlobalSearchModal()" class="p-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white text-xs flex items-center gap-2">
+          <i class="fa-solid fa-magnifying-glass"></i> <span class="hidden sm:inline">Ctrl+K</span>
+        </button>
+        <button onclick="shortcuts.openNotificationCenterModal()" class="p-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white text-xs relative">
+          <i class="fa-solid fa-bell"></i>
+          <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+        </button>
+        <div class="flex items-center bg-slate-200 dark:bg-slate-800 rounded-xl px-2.5 py-1.5 text-xs">
+          <i class="fa-solid fa-globe mr-1.5 text-blue-500"></i>
+          <select class="lang-selector bg-transparent outline-none cursor-pointer">
+            <option value="uz">UZ</option>
+            <option value="en">EN</option>
+            <option value="ru">RU</option>
+          </select>
+        </div>
+
+        <button class="theme-toggle-btn w-9 h-9 rounded-xl glass-panel flex items-center justify-center">
+          <i class="fa-solid fa-sun text-amber-400"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="p-6 flex-1 overflow-y-auto space-y-6">
+
+      <!-- OVERVIEW -->
+      <section id="view-overview" class="dashboard-view space-y-6">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="glass-card p-5 rounded-2xl">
+            <span class="text-[11px] text-slate-400 block mb-1" data-i18n="adminTotalFactories">Registered Factories</span>
+            <span class="text-2xl font-black text-slate-900 dark:text-white">214</span>
+          </div>
+
+          <div class="glass-card p-5 rounded-2xl">
+            <span class="text-[11px] text-slate-400 block mb-1" data-i18n="adminTotalCarriers">Registered Carriers</span>
+            <span class="text-2xl font-black text-emerald-400">542</span>
+          </div>
+
+          <div class="glass-card p-5 rounded-2xl">
+            <span class="text-[11px] text-slate-400 block mb-1" data-i18n="adminTotalFreight">Total Freight Jobs</span>
+            <span id="admin-freight-count" class="text-2xl font-black text-blue-400">1,250</span>
+          </div>
+
+          <div class="glass-card p-5 rounded-2xl">
+            <span class="text-[11px] text-slate-400 block mb-1" data-i18n="adminRevenue">Platform Revenue</span>
+            <span class="text-2xl font-black text-amber-400">$485,000</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-8 glass-card p-6 rounded-2xl">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-4">Monthly Volume & Revenue Growth</h3>
+            <div class="h-64">
+              <canvas id="admin-revenue-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 glass-card p-6 rounded-2xl">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-4">Regional Logistics Density</h3>
+            <div id="admin-map" class="w-full h-64 rounded-xl border border-slate-700 overflow-hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FREIGHT TABLE -->
+      <section id="view-freight-table" class="dashboard-view space-y-6 hidden">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-extrabold text-slate-900 dark:text-white" data-i18n="dashAllFreight">All Freight Loads</h2>
+          <button onclick="demoDataGenerator.generateAll(); location.reload();" class="btn-primary px-4 py-2 rounded-xl text-xs font-bold">
+            + Generate 100 Loads
+          </button>
+        </div>
+
+        <div class="glass-card rounded-2xl overflow-x-auto border border-slate-800">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-900/60 uppercase text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="p-4">ID</th>
+                <th class="p-4">Freight Name</th>
+                <th class="p-4">Factory</th>
+                <th class="p-4">Origin & Destination</th>
+                <th class="p-4">Truck & Weight</th>
+                <th class="p-4">Price</th>
+                <th class="p-4">Status</th>
+                <th class="p-4">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-freight-tbody" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- USERS TABLE -->
+      <section id="view-users" class="dashboard-view space-y-6 hidden">
+        <h2 class="text-xl font-extrabold text-slate-900 dark:text-white" data-i18n="dashUsers">User Management</h2>
+        <div class="glass-card rounded-2xl overflow-x-auto border border-slate-800">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-900/60 uppercase text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="p-4">ID</th>
+                <th class="p-4">User</th>
+                <th class="p-4">Role</th>
+                <th class="p-4">Phone</th>
+                <th class="p-4">Company</th>
+                <th class="p-4">Status</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-tbody" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="view-statistics" class="dashboard-view space-y-6 hidden">
+        <div class="glass-card p-6 rounded-2xl">
+          <h3 class="text-lg font-bold text-white mb-2">Deep Platform Analytics</h3>
+          <p class="text-xs text-slate-400">System throughput and corridor statistics.</p>
+        </div>
+      </section>
+
+      <section id="view-logs" class="dashboard-view space-y-6 hidden">
+        <div class="glass-card p-6 rounded-2xl">
+          <h3 class="text-lg font-bold text-white mb-4">Live System Logs</h3>
+          <div class="bg-slate-950 p-4 rounded-xl font-mono text-[11px] text-emerald-400 space-y-2">
+            <div>[2026-07-31 15:55:00] SYSTEM: LocalStorage REST layer initialized.</div>
+            <div>[2026-07-31 15:54:12] SUCCESS: Weighted Smart Matching formula updated.</div>
+            <div>[2026-07-31 15:52:10] AUTH: User 'admin' logged in from IP 127.0.0.1</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ESCROW DASHBOARD VIEW -->
+      <section id="view-escrow" class="dashboard-view space-y-6 hidden">
+        <div id="admin-escrow-container"></div>
+      </section>
+
+      <!-- SYSTEM MONITOR VIEW -->
+      <section id="view-system-monitor" class="dashboard-view space-y-6 hidden">
+        <div id="admin-system-monitor-container"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../assets/js/translations.js"></script>
+  <script src="../assets/js/theme.js"></script>
+
+  <!-- Service Layer -->
+  <script src="../assets/js/services/storage.js"></script>
+  <script src="../assets/js/services/searchService.js"></script>
+  <script src="../assets/js/services/widgetService.js"></script>
+  <script src="../assets/js/services/escrowService.js"></script>
+  <script src="../assets/js/services/documentService.js"></script>
+  <script src="../assets/js/services/disputeService.js"></script>
+  <script src="../assets/js/services/contractService.js"></script>
+  <script src="../assets/js/services/scoreService.js"></script>
+  <script src="../assets/js/services/deliveryProofService.js"></script>
+  <script src="../assets/js/services/authService.js"></script>
+  <script src="../assets/js/services/freightService.js"></script>
+  <script src="../assets/js/services/carrierService.js"></script>
+  <script src="../assets/js/services/matchingService.js"></script>
+  <script src="../assets/js/services/biddingService.js"></script>
+  <script src="../assets/js/services/chatService.js"></script>
+  <script src="../assets/js/services/notificationService.js"></script>
+  <script src="../assets/js/services/reviewService.js"></script>
+  <script src="../assets/js/services/trackingService.js"></script>
+  <script src="../assets/js/services/demoDataGenerator.js"></script>
+
+  <script src="../assets/js/shortcuts.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/map.js"></script>
+  <script src="../assets/js/freight.js"></script>
+  <script src="../assets/js/dashboard.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      authService.requireAuth("Administrator");
+      dashboard.switchView('overview');
+      dashboard.initAnalyticsCharts('admin-revenue-chart');
+
+      setTimeout(() => {
+        const adminMap = mapManager.createMap("admin-map", [41.2995, 69.2401], 5);
+        if (adminMap) {
+          mapManager.addMarker(adminMap, 41.2995, 69.2401, "Tashkent Hub", "factory");
+          mapManager.addMarker(adminMap, 39.6542, 66.9597, "Samarkand Hub", "destination");
+        }
+      }, 500);
+
+      const freights = freightService.getFreights();
+      document.getElementById("admin-freight-count").textContent = freights.length;
+
+      const tbody = document.getElementById("admin-freight-tbody");
+      if (tbody) {
+        tbody.innerHTML = freights.slice(0, 20).map(f => `
+          <tr class="hover:bg-slate-800/40 transition-colors">
+            <td class="p-4 font-bold text-blue-400">${f.id}</td>
+            <td class="p-4 font-bold text-white">${f.name}</td>
+            <td class="p-4 text-slate-300">${f.factoryName}</td>
+            <td class="p-4 text-slate-400">${f.origin} &rarr; ${f.destination}</td>
+            <td class="p-4 text-slate-300">${f.truckType} (${f.weight}kg)</td>
+            <td class="p-4 font-extrabold text-emerald-400">$${f.maxPrice}</td>
+            <td class="p-4"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-blue-500/20 text-blue-400">${f.status}</span></td>
+            <td class="p-4">
+              <button onclick="freightManager.showDetailModal('${f.id}')" class="text-blue-400 hover:underline font-semibold">Details</button>
+            </td>
+          </tr>
+        `).join('');
+      }
+    });
+  </script>
+</body>
+</html>
